@@ -1,0 +1,16 @@
+{
+  "name": "우리동네 댕냥자랑",
+  "short_name": "댕냥자랑",
+  "description": "우리 동네 반려동물 사진·영상 자랑, 이번 달 TOP 7, 동네 정보·광고",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8F0",
+  "theme_color": "#FF6B45",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "appId": "com.donghyeon.pettown",
+  "appName": "우리동네 댕냥자랑",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FFF8F0",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "body",
+      "style": "light"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "pet-town-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "우리동네 댕냥자랑 — 동네 반려동물 자랑 커뮤니티 (웹 + Flask 백엔드 + Capacitor Android)",
+  "license": "UNLICENSED",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "open:android": "cap open android",
+    "build:debug": "cd android && ./gradlew assembleDebug",
+    "build:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

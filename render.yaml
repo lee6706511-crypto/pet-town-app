@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pet-town-server
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: SEED_DEMO
+        value: "1"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ADMIN_TOKEN
+        generateValue: true

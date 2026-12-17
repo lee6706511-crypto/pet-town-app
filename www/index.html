@@ -1,0 +1,2417 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FF6B45">
+<meta name="description" content="우리 동네 반려동물 자랑 — 사진·짧은 영상으로 자랑하고, 이번 달 TOP 7과 동네 정보·광고를 함께 봐요.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>우리동네 댕냥자랑</title>
+<style>
+:root{
+  --bg:#FFF8F0;
+  --surface:#FFFFFF;
+  --surface-2:#FFF2E6;
+  --surface-3:#FFE8D6;
+  --text:#2C1D14;
+  --text-2:#6E5646;
+  --muted:#9A8274;
+  --line:#F1DFD0;
+  --line-strong:#E8CDB9;
+  --accent:#FF6B45;
+  --accent-2:#FFA63D;
+  --accent-strong:#D9481F;
+  --accent-soft:#FFE9DF;
+  --pink:#FF7FA2;
+  --mint:#3FBFA0;
+  --blue:#4E8DF7;
+  --shadow:0 8px 24px rgba(120,72,40,.08);
+  --shadow-sm:0 2px 8px rgba(120,72,40,.07);
+  --nav-bg:rgba(255,250,244,.92);
+  --hero-bg:linear-gradient(120deg,#FFE9D6,#FFF3E3 55%,#FFE4EC);
+  --hero-line:#FFD9C2;
+  --inquiry-bg:linear-gradient(120deg,#FFE9D6,#FFE4EC);
+  --rank1-bg:linear-gradient(180deg,#FFF0CB,var(--surface) 70%);
+  --rank1-line:#FFD98A;
+  --podium1-line:#FFC56B;
+  --font-read:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-title:'Jua','Pretendard',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16100D;
+    --surface:#221913;
+    --surface-2:#2C2119;
+    --surface-3:#3A2A20;
+    --text:#FAF0E8;
+    --text-2:#CDBBAE;
+    --muted:#A28D80;
+    --line:#3A2B22;
+    --line-strong:#4A372B;
+    --accent:#FF7B57;
+    --accent-2:#FFB454;
+    --accent-strong:#FF916D;
+    --accent-soft:#3B2318;
+    --pink:#FF8FB0;
+    --mint:#4FD3B4;
+    --blue:#6EA0FF;
+    --shadow:0 8px 24px rgba(0,0,0,.35);
+    --shadow-sm:0 2px 8px rgba(0,0,0,.25);
+    --nav-bg:rgba(24,17,13,.92);
+    --hero-bg:linear-gradient(120deg,#3A2419,#32231C 55%,#3A2027);
+    --hero-line:#4D3325;
+    --inquiry-bg:linear-gradient(120deg,#3A2419,#3A2027);
+    --rank1-bg:linear-gradient(180deg,#3A2C13,var(--surface) 70%);
+    --rank1-line:#6B5220;
+    --podium1-line:#FFC56B;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:0 0 calc(96px + env(safe-area-inset-bottom));
+  font-family:var(--font-read);font-size:15px;line-height:1.45;color:var(--text);
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background:transparent;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 360px at 8% -6%, rgba(255,170,120,.30), transparent 70%),
+    radial-gradient(520px 320px at 105% 12%, rgba(255,150,175,.22), transparent 70%),
+    radial-gradient(600px 400px at 50% 110%, rgba(255,200,120,.16), transparent 70%);
+}
+@media (prefers-color-scheme: dark){
+  body::before{background:
+    radial-gradient(600px 360px at 8% -6%, rgba(255,120,70,.14), transparent 70%),
+    radial-gradient(520px 320px at 105% 12%, rgba(255,110,150,.10), transparent 70%),
+    radial-gradient(600px 400px at 50% 110%, rgba(255,160,80,.07), transparent 70%);}
+}
+body.modal-open{overflow:hidden}
+button,input,select,textarea{font-family:inherit;color:inherit;font-size:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+img{max-width:100%}
+p{margin:0}
+
+/* ---------- top ---------- */
+.top-wrap{
+  position:sticky;top:0;z-index:30;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 8px}
+.top-actions{display:flex;gap:8px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:40px;height:40px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 4px 12px rgba(255,107,69,.35);
+}
+.brand-mark svg{width:24px;height:24px;fill:#fff}
+.brand-title{font-family:var(--font-title);font-weight:400;font-size:19px;margin:0;letter-spacing:-.3px;line-height:1.15}
+.brand-sub{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.icon-btn{
+  width:40px;height:40px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:17px;
+}
+.regionbar{display:flex;align-items:center;gap:8px;padding:0 16px 10px;min-width:0}
+.region-chip{
+  display:inline-flex;align-items:center;gap:6px;max-width:74%;
+  padding:7px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);
+  font-weight:800;font-size:13.5px;border:1px solid transparent;
+}
+.region-chip .region-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.region-chip .chev{font-size:11px;opacity:.7}
+.region-meta{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+/* ---------- layout ---------- */
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 24px}
+.page-head{padding:4px 4px 12px}
+.page-kicker{font-size:12px;font-weight:800;color:var(--accent-strong);margin:0}
+.page-title{font-family:var(--font-title);font-weight:400;font-size:24px;margin:4px 0 4px;line-height:1.25}
+.page-sub{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ---------- hero / chips ---------- */
+.hero-card{
+  display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;margin-bottom:14px;
+  border-radius:20px;background:var(--hero-bg);border:1px solid var(--hero-line);
+  box-shadow:var(--shadow-sm);text-align:left;
+}
+.hero-crown{font-size:28px;flex:none}
+.hero-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hero-kicker{font-size:11px;font-weight:800;color:var(--accent-strong)}
+.hero-title{font-family:var(--font-title);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-go{flex:none;font-size:12px;font-weight:800;color:var(--accent-strong);white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
+.chip{
+  flex:none;padding:8px 14px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text-2);
+  box-shadow:var(--shadow-sm);white-space:nowrap;
+}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 12px rgba(255,107,69,.3)}
+
+/* ---------- cards ---------- */
+.feed-grid> *{margin-bottom:16px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.post-head{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;
+  display:grid;place-items:center;font-size:21px;background:var(--surface-2);
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.who{flex:1;min-width:0}
+.who-name{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who-name .breed{font-weight:600;font-size:12px;color:var(--muted)}
+.who-meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pet-badge{flex:none;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
+.media-frame{
+  position:relative;width:100%;aspect-ratio:1/1;max-height:560px;overflow:hidden;
+  background:linear-gradient(120deg,var(--surface-2),var(--surface-3),var(--surface-2));
+  background-size:200% 100%;animation:shimmer 1.6s ease infinite;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.media-frame .media-img,.media-frame .media-video{display:block;width:100%;height:100%;object-fit:cover}
+.media-frame .media-img:not([src]){opacity:0}
+.media-frame .media-video{object-fit:contain;background:#000;animation:none}
+.video-frame{animation:none;background:#1a120d}
+.play-btn{
+  position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
+  background:rgba(20,12,8,.55);border:2px solid rgba(255,255,255,.75);color:#fff;
+  display:grid;place-items:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.play-btn svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.media-badge{position:absolute;top:10px;left:10px;background:rgba(20,12,8,.62);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}
+.load-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(30,18,10,.6);color:#fff;font-size:12px;font-weight:700}
+.spinner{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.post-actions{display:flex;align-items:center;gap:4px;padding:8px 10px 2px}
+.act-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;font-size:13.5px;font-weight:800;color:var(--text-2)}
+.act-btn svg{width:22px;height:22px}
+.like-btn svg{stroke:var(--text-2);fill:none;stroke-width:2;transition:fill .15s}
+.like-btn.liked{color:#F2466B}
+.like-btn.liked svg{fill:#F2466B;stroke:#F2466B;animation:pop .28s ease}
+@keyframes pop{0%{transform:scale(.8)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.caption{padding:2px 16px 9px;font-size:14px;line-height:1.5;word-break:break-word}
+.caption b{font-weight:800;margin-right:4px}
+
+/* comments */
+.comments{padding:4px 12px 12px;border-top:1px dashed var(--line);margin-top:2px}
+.comment{display:flex;gap:8px;padding:6px 2px;align-items:flex-start}
+.comment-avatar{width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--accent-strong);flex:none;margin-top:1px}
+.comment-body{flex:1;min-width:0;font-size:13px}
+.comment-author{font-weight:800;margin-right:4px}
+.comment-time{font-size:11px;color:var(--muted)}
+.comment-body p{margin:1px 0 0;word-break:break-word;line-height:1.45}
+.comment-del{font-size:11px;color:var(--muted);font-weight:700;padding:2px 5px;flex:none}
+.more-comments{display:block;font-size:12.5px;color:var(--muted);font-weight:700;padding:5px 2px 2px}
+.comment-form{display:flex;gap:6px;align-items:center;margin-top:6px}
+.comment-input{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13.5px;outline:none}
+.comment-input:focus{border-color:var(--accent)}
+.comment-send{flex:none;padding:9px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
+
+/* in-feed ad */
+.feed-ad{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;
+  padding:14px 15px;border-radius:22px;color:#fff;box-shadow:var(--shadow);
+}
+.feed-ad::after{content:'';position:absolute;right:-24px;top:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14)}
+.fa-ico{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;flex:none;position:relative;z-index:1}
+.fa-body{flex:1;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:1px}
+.fa-label{font-size:10px;font-weight:800;opacity:.85;letter-spacing:.2px}
+.fa-headline{font-family:var(--font-title);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa-sub{font-size:11.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa-go{flex:none;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.95);color:#B33B17;padding:6px 10px;border-radius:999px;position:relative;z-index:1}
+
+/* ---------- empty ---------- */
+.empty{padding:36px 20px;text-align:center;background:var(--surface);border:1.5px dashed var(--line-strong);border-radius:22px;margin-bottom:16px}
+.empty-emoji{font-size:44px;line-height:1}
+.empty-title{font-family:var(--font-title);font-weight:400;font-size:18px;margin:8px 0 4px}
+.empty-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+
+/* ---------- TOP 7 ---------- */
+.top-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px 12px 14px;box-shadow:var(--shadow);margin-bottom:14px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:14px 0 8px}
+.podium-item{flex:1;max-width:132px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 6px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);position:relative}
+.podium-item.rank-1{padding-top:26px;background:var(--rank1-bg);border-color:var(--rank1-line);transform:translateY(-12px);box-shadow:0 10px 24px rgba(255,166,61,.25)}
+.podium-crown{position:absolute;top:-10px;font-size:20px;line-height:1}
+.rank-1 .podium-crown{top:-18px;font-size:30px;filter:drop-shadow(0 4px 6px rgba(255,166,61,.4))}
+.podium-avatar{width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;font-size:28px;box-shadow:0 0 0 2px var(--accent-soft)}
+.rank-1 .podium-avatar{width:76px;height:76px;box-shadow:0 0 0 3px var(--podium1-line)}
+.podium-avatar img{width:100%;height:100%;object-fit:cover}
+.podium-rank{font-family:var(--font-title);font-size:12.5px;color:var(--accent-strong);margin-top:6px}
+.podium-name{font-family:var(--font-title);font-weight:400;font-size:15px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.podium-sub{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.podium-likes{margin-top:7px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
+.podium-likes svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.podium-likes.liked{color:#F2466B;background:#FFE4EA}
+.podium-likes.liked svg{fill:currentColor}
+.rank-list{display:flex;flex-direction:column;gap:8px}
+.rank-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
+.rank-num{width:28px;height:28px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-family:var(--font-title);font-size:13px;color:var(--text-2);flex:none}
+.rank-thumb{width:52px;height:52px;border-radius:14px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;font-size:24px;flex:none}
+.rank-thumb img{width:100%;height:100%;object-fit:cover}
+.rank-info{flex:1;min-width:0}
+.rank-name{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-likes{flex:none;display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:13px;color:var(--text-2);padding:7px 10px;border-radius:999px;background:var(--surface-2)}
+.rank-likes svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.rank-likes.liked{color:#F2466B;background:#FFE4EA}
+.rank-likes.liked svg{fill:currentColor}
+.top-note{font-size:11.5px;color:var(--muted);text-align:center;margin:6px 0 12px;line-height:1.5}
+
+/* ---------- info board ---------- */
+.info-card{padding:14px 16px 12px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin-bottom:14px}
+.info-top{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.topic-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong)}
+.info-cat{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
+.info-time{margin-left:auto;font-size:11px;color:var(--muted)}
+.info-title{font-family:var(--font-title);font-weight:400;font-size:17px;margin:0 0 6px;line-height:1.35;word-break:break-word}
+.info-body{margin:0 0 8px;font-size:14px;line-height:1.62;white-space:pre-wrap;word-break:break-word}
+.info-author{font-size:12px;color:var(--muted);margin-bottom:4px}
+.info-card .post-actions{padding:4px 0 0}
+.info-card .comments{padding:8px 0 0;margin-top:4px}
+
+/* ---------- ads ---------- */
+.ad-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+.ad-card{position:relative;overflow:hidden;border-radius:22px;padding:16px;color:#fff;box-shadow:0 10px 22px rgba(120,60,30,.18)}
+.ad-card::after{content:'';position:absolute;right:-30px;top:-44px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14)}
+.ad-coral{background:linear-gradient(135deg,#FF8A65,#F2542D)}
+.ad-pink{background:linear-gradient(135deg,#FFA3BC,#F06A92)}
+.ad-mint{background:linear-gradient(135deg,#5FD3B6,#22A98C)}
+.ad-blue{background:linear-gradient(135deg,#7CA9FF,#3E7CEB)}
+.ad-purple{background:linear-gradient(135deg,#B392F7,#7E5ADB)}
+.ad-amber{background:linear-gradient(135deg,#FFC56B,#F0912A)}
+.ad-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;opacity:.95;position:relative;z-index:1}
+.ad-sponsored{background:rgba(255,255,255,.22);padding:3px 8px;border-radius:999px}
+.ad-name{font-size:12px;font-weight:800;opacity:.92;margin-top:10px;position:relative;z-index:1}
+.ad-headline{font-family:var(--font-title);font-weight:400;font-size:19px;margin:3px 0 6px;line-height:1.32;position:relative;z-index:1;word-break:keep-all}
+.ad-desc{font-size:12.5px;opacity:.92;margin:0 0 10px;line-height:1.5;position:relative;z-index:1}
+.ad-offer{display:inline-block;background:#fff;color:#D9481F;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;position:relative;z-index:1;margin-bottom:8px}
+.ad-foot{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;opacity:.92;position:relative;z-index:1;margin-top:2px}
+.ad-cta{width:100%;margin-top:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.95);color:#B33B17;font-weight:800;font-size:13px;position:relative;z-index:1}
+.inquiry-cta{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:20px;background:var(--inquiry-bg);border:1px solid var(--hero-line);margin-bottom:14px;text-align:left;box-shadow:var(--shadow-sm)}
+.inquiry-ic{font-size:26px;flex:none}
+.inquiry-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.inquiry-txt b{font-family:var(--font-title);font-weight:400;font-size:16px}
+.inquiry-txt span{font-size:11.5px;color:var(--muted);line-height:1.4}
+.inquiry-arrow{color:var(--accent-strong);font-weight:800;font-size:18px;flex:none}
+
+/* admin */
+.admin-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line-strong);margin-bottom:14px;font-size:13.5px;font-weight:800}
+.admin-toggle small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--line-strong);transition:.2s}
+.switch i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked + i{background:var(--accent)}
+.switch input:checked + i::after{transform:translateX(20px)}
+.admin-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.admin-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.admin-head h3{font-family:var(--font-title);font-weight:400;font-size:18px;margin:0}
+.admin-badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong)}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.stat{background:var(--surface-2);border-radius:14px;padding:10px 6px;text-align:center}
+.stat span{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:15px;margin-top:2px;font-family:var(--font-title);font-weight:400}
+.sim-card{background:var(--surface-2);border-radius:16px;padding:12px;margin-bottom:12px}
+.sim-card h4{font-family:var(--font-title);font-weight:400;font-size:15px;margin:0 0 4px}
+.sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.sim-grid label{font-size:10.5px;color:var(--muted);font-weight:700;display:flex;flex-direction:column;gap:4px}
+.sim-grid input{width:100%;min-width:0;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;outline:none}
+.sim-result{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--text-2);padding-top:8px;border-top:1px dashed var(--line)}
+.sim-result b{font-family:var(--font-title);font-weight:400;font-size:20px;color:var(--accent-strong)}
+.sim-note{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.admin-ads{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.admin-ad-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surface-2);flex-wrap:wrap}
+.admin-ad-main{flex:1;min-width:130px;display:flex;flex-direction:column;gap:1px}
+.admin-ad-main b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.admin-ad-main span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.admin-ad-actions{display:flex;align-items:center;gap:6px;flex:none}
+.mini-switch{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--text-2)}
+.mini-switch input{width:16px;height:16px;accent-color:var(--accent)}
+.mini-btn{padding:6px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--text-2)}
+.mini-btn.danger{color:#D43A3A;border-color:#F3C9C9}
+.admin-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.admin-links .ghost-btn{font-size:12.5px;padding:10px 8px}
+.admin-exit{margin-top:10px}
+
+/* ---------- standalone: 게시물 메뉴 · 설정 ---------- */
+.more-btn{font-size:18px;font-weight:800;line-height:1;color:var(--muted);padding:0 4px}
+.settings-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.settings-links a{color:var(--accent-strong);font-weight:800;text-decoration:none}
+.link-btn{color:var(--accent-strong);font-weight:800;text-decoration:underline;font-size:12.5px}
+
+/* ---------- FAB + tabbar ---------- */
+.fab{
+  position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;
+  display:inline-flex;align-items:center;gap:6px;padding:13px 18px;border-radius:999px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(255,107,69,.42);
+}
+.fab:active{transform:scale(.96)}
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;align-items:stretch;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:16px;font-size:11px;font-weight:800;color:var(--muted);position:relative;z-index:0;min-width:0}
+.tab-ico{font-size:20px;line-height:1.1;filter:grayscale(1);opacity:.62}
+.tab-btn.active{color:var(--accent-strong)}
+.tab-btn.active .tab-ico{filter:none;opacity:1}
+.tab-btn.active::before{content:'';position:absolute;inset:1px 4px;border-radius:14px;background:var(--accent-soft);z-index:-1}
+
+/* ---------- sheets / modals ---------- */
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(30,18,10,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  animation:fade .18s ease;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{
+  width:100%;max-width:560px;max-height:90vh;max-height:90dvh;overflow-y:auto;
+  background:var(--bg);border-radius:26px 26px 0 0;
+  padding:8px 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 40px rgba(0,0,0,.22);
+  animation:slideup .24s cubic-bezier(.2,.8,.2,1);
+  -webkit-overflow-scrolling:touch;
+}
+@keyframes slideup{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-handle{width:42px;height:5px;border-radius:999px;background:var(--line-strong);margin:4px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheet-title{font-family:var(--font-title);font-weight:400;font-size:20px;margin:0}
+.sheet-close{width:34px;height:34px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:15px;color:var(--text-2);flex:none}
+.sheet-sub-title{font-size:12.5px;font-weight:800;color:var(--text-2);margin:0 0 8px}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;min-width:0}
+.field>span{font-size:12px;font-weight:800;color:var(--text-2)}
+.field input,.field textarea,.field select{
+  width:100%;min-width:0;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--surface);font-size:14.5px;outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.field textarea{min-height:76px;resize:vertical;line-height:1.5}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field-row .field{margin-bottom:10px}
+.field-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.field-row3 .field{margin-bottom:0}
+.media-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.pick-btn{flex:1;min-width:110px;padding:14px 10px;border-radius:16px;border:1.5px dashed var(--line-strong);background:var(--surface);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pick-btn:active{background:var(--accent-soft)}
+.hint{font-size:11.5px;color:var(--muted);margin:4px 0 10px;line-height:1.45}
+.media-preview{position:relative;margin:8px 0 2px}
+.media-preview img,.media-preview video{width:100%;max-height:280px;object-fit:cover;border-radius:16px;display:block;background:#000}
+.media-remove{position:absolute;top:8px;right:8px;background:rgba(20,12,8,.68);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+.primary-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:14px;
+  border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(255,107,69,.32);text-decoration:none;
+}
+.primary-btn:disabled{opacity:.6}
+.ghost-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:16px;background:var(--surface-2);color:var(--text-2);font-weight:700;font-size:14px}
+.form-error{color:#E23D3D;font-size:12.5px;font-weight:700;margin:2px 0 8px}
+.upload-progress{margin:8px 0;font-size:12px;font-weight:700;color:var(--accent-strong)}
+.upload-progress .bar{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-bottom:4px}
+.upload-progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .2s}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:2px 0 12px}
+.check-row input{width:18px;height:18px;accent-color:var(--accent)}
+.color-row{display:flex;gap:8px;flex-wrap:wrap;padding:5px 0}
+.color-dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.color-dot.active{border-color:var(--text);transform:scale(1.1)}
+
+/* choice */
+.choice-btn{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow-sm);margin-bottom:10px;text-align:left}
+.choice-ico{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;font-size:24px;flex:none}
+.choice-btn.info .choice-ico{background:#E1EEFF}
+.choice-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.choice-body b{font-family:var(--font-title);font-weight:400;font-size:16px}
+.choice-body span{font-size:12px;color:var(--muted);line-height:1.4}
+.choice-arrow{color:var(--muted);font-weight:800}
+
+/* region modal */
+.region-group{margin-bottom:12px}
+.region-group-name{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 6px 2px}
+.region-grid{display:flex;flex-wrap:wrap;gap:6px}
+.region-opt{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);font-size:13px;font-weight:700}
+.region-opt.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.region-opt .def{font-size:9.5px;background:var(--accent-soft);color:var(--accent-strong);padding:2px 5px;border-radius:999px;font-weight:800}
+.region-opt.active .def{background:rgba(255,255,255,.25);color:#fff}
+.add-region{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+
+/* inquiry packages */
+.inquiry-lead{font-size:13.5px;color:var(--text-2);margin:0 0 12px;line-height:1.55}
+.pkg-list{margin-bottom:10px}
+.pkg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+.pkg b{display:block;font-size:14px}
+.pkg span{font-size:11.5px;color:var(--muted);line-height:1.4}
+.pkg strong{font-family:var(--font-title);font-weight:400;color:var(--accent-strong);font-size:14px;white-space:nowrap}
+.pkg.featured{border-color:var(--rank1-line);background:var(--rank1-bg)}
+.prompt-link{margin-top:2px}
+
+/* toast */
+#toast-root{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));z-index:200;display:flex;justify-content:center;pointer-events:none;padding:0 14px}
+.toast{background:rgba(35,22,14,.93);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center;animation:toastIn .22s ease}
+@keyframes toastIn{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- wide ---------- */
+@media (min-width:640px){
+  .sheet-backdrop{align-items:center;padding:20px}
+  .sheet{border-radius:24px;max-height:86vh;max-height:86dvh;padding-bottom:22px}
+}
+@media (min-width:760px){
+  .wrap{max-width:800px;padding:18px 18px 30px}
+  .topbar{padding-left:24px;padding-right:24px}
+  .regionbar{padding-left:24px;padding-right:24px}
+  html[data-wide] .feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  html[data-wide] .feed-grid>*{margin-bottom:0}
+  html[data-wide] .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:840px){
+  .fab{right:calc(50% - 400px + 18px)}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><ellipse cx="5.9" cy="9.2" rx="2.1" ry="2.7"/><ellipse cx="10.1" cy="5.4" rx="2" ry="2.7"/><ellipse cx="14.9" cy="5.6" rx="2" ry="2.7"/><ellipse cx="18.8" cy="9.8" rx="2.1" ry="2.7"/><path d="M12.2 10.3c3.6 0 6.6 2.9 6.6 6 0 2.2-1.8 3.6-4 3.3-1-.1-1.8-.5-2.6-.5s-1.5.4-2.5.5c-2.2.3-4-1.1-4-3.3 0-3.1 2.9-6 6.5-6z"/></svg>
+        </span>
+        <div>
+          <h1 class="brand-title">우리동네 댕냥자랑</h1>
+          <p class="brand-sub">우리 동네 멍냥이 자랑방 🐾</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" data-action="open-settings" aria-label="내 정보·설정" title="내 정보">👤</button>
+        <button class="icon-btn" data-action="open-admin" aria-label="관리자 모드 열기" title="관리자 모드">⚙️</button>
+      </div>
+    </header>
+    <div class="regionbar" id="regionbar"></div>
+  </div>
+
+  <main id="view" class="wrap"></main>
+
+  <button class="fab" data-action="open-compose-chooser" aria-label="글쓰기">＋ 글쓰기</button>
+
+  <nav class="tabbar" id="tabbar" aria-label="메인 메뉴">
+    <button class="tab-btn" data-tab="feed"><span class="tab-ico">🏠</span><span>피드</span></button>
+    <button class="tab-btn" data-tab="top"><span class="tab-ico">🏆</span><span>TOP 7</span></button>
+    <button class="tab-btn" data-tab="info"><span class="tab-ico">💬</span><span>정보방</span></button>
+    <button class="tab-btn" data-tab="ads"><span class="tab-ico">📣</span><span>동네광고</span></button>
+  </nav>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<div id="inquiryModal" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="우리 가게 광고 문의">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title">📣 우리 가게 광고 문의</h2>
+      <button class="sheet-close" data-action="close-inquiry" aria-label="닫기">✕</button>
+    </div>
+    <p class="inquiry-lead">동네 반려인들에게 우리 가게를 소개해 보세요!<br>아래 상품 예시를 참고해 문의를 남겨 주시면 운영자가 연락드려요.</p>
+    <div class="pkg-list">
+      <div class="pkg"><div><b>동 단위 배너</b><span>선택한 동 피드 중간 + 광고 탭</span></div><strong>월 30,000원</strong></div>
+      <div class="pkg"><div><b>시·군 단위 노출</b><span>시흥시 전체 동에 동시 노출</span></div><strong>월 50,000원</strong></div>
+      <div class="pkg featured"><div><b>프리미엄 상단 고정</b><span>피드 상단 + TOP 7 탭 스폰서</span></div><strong>월 100,000원</strong></div>
+    </div>
+    <form id="inquiryForm" autocomplete="off">
+      <div class="field-row">
+        <div class="field"><span>가게 이름 *</span><input name="shop_name" maxlength="60" placeholder="예: 스마일 동물병원" required></div>
+        <div class="field"><span>업종</span>
+          <select name="category">
+            <option>동물병원</option><option>애견미용실</option><option>펫카페</option><option>펫샵</option><option>기타</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><span>연락처 *</span><input name="contact" maxlength="60" placeholder="전화번호 또는 이메일" required></div>
+      <div class="field"><span>문의 내용</span><textarea name="message" maxlength="1000" placeholder="원하는 상품과 노출 지역을 적어주세요"></textarea></div>
+      <p class="hint" id="inquiryHint"></p>
+      <p class="form-error" id="inquiryError" hidden></p>
+      <button type="submit" class="primary-btn">광고 문의 보내기</button>
+    </form>
+    <a class="ghost-btn" id="inquiryMail" href="mailto:" style="margin-top:8px;text-decoration:none">이메일로 문의하기</a>
+    <button class="ghost-btn" data-action="close-inquiry" style="margin-top:8px">닫기</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ==================== constants & helpers ==================== */
+const CONFIG = Object.assign({ apiBase:'', contactEmail:'', appVersion:'1.0.0' },
+  (typeof window.PET_TOWN_CONFIG === 'object' && window.PET_TOWN_CONFIG) || {});
+const INITIAL = (typeof window.initialData === 'object' && window.initialData) ? window.initialData : null;
+const CHUNK_SIZE = 160 * 1024;
+const DEFAULT_REGION = '경기도 시흥시 능곡동';
+const STORE = {
+  api: 'pettown_api_base', user: 'pettown_user_id',
+  nick: 'pettown_nickname', blocked: 'pettown_blocked'
+};
+
+/* ---------- 저장소 / 서버 주소 ---------- */
+function readStore(key, fallback){
+  try { const v = localStorage.getItem(key); return (v === null || v === undefined) ? fallback : v; }
+  catch(e) { return fallback; }
+}
+function writeStore(key, value){
+  try {
+    if(value === null || value === undefined) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch(e) {}
+}
+function normalizeBase(v){
+  let s = String(v || '').trim().replace(/\/+$/, '');
+  if(s && !/^https?:\/\//i.test(s)) s = 'https://' + s;
+  return s;
+}
+let apiBase = normalizeBase(readStore(STORE.api, CONFIG.apiBase || ''));
+function setApiBase(v){
+  apiBase = normalizeBase(v);
+  writeStore(STORE.api, apiBase || null);
+}
+function apiUrl(path){
+  const p = String(path || '').replace(/^\/+/, '');
+  return apiBase ? apiBase + '/' + p : p;
+}
+function assetUrl(path){
+  const p = String(path || '');
+  if(!p) return '';
+  if(/^(https?:|data:|blob:)/.test(p)) return p;
+  return apiUrl(p);
+}
+function isCapacitor(){
+  return /^(capacitor|ionic):/.test(location.protocol) || /^https?:\/\/localhost$/.test(location.origin);
+}
+
+/* ---------- 기기별 익명 사용자 ---------- */
+function deviceId(){
+  let id = readStore(STORE.user, '');
+  if(!/^[A-Za-z0-9_-]{6,64}$/.test(id)){
+    let rnd = '';
+    try {
+      const a = new Uint8Array(12);
+      crypto.getRandomValues(a);
+      rnd = Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+    } catch(e) {
+      rnd = String(Date.now()) + String(Math.random()).slice(2);
+    }
+    id = 'u-' + rnd.slice(0, 24);
+    writeStore(STORE.user, id);
+  }
+  return id;
+}
+function nickname(){ return readStore(STORE.nick, ''); }
+function apiHeaders(extra){
+  const h = Object.assign({ 'X-User': deviceId() }, extra || {});
+  const nick = nickname();
+  if(nick) h['X-Nickname'] = nick;
+  return h;
+}
+function adminToken(){ try { return sessionStorage.getItem('pettown_admin_token') || ''; } catch(e) { return ''; } }
+function adminHeaders(){ const t = adminToken(); return t ? { 'X-Admin-Token': t } : {}; }
+
+/* ---------- 차단한 작성자 ---------- */
+let blockedSet = new Set((function(){
+  try { const v = JSON.parse(readStore(STORE.blocked, '[]')); return Array.isArray(v) ? v : []; }
+  catch(e) { return []; }
+})());
+function isBlocked(author){ return !!author && blockedSet.has(author); }
+function blockAuthor(author){
+  if(!author) return;
+  blockedSet.add(author);
+  writeStore(STORE.blocked, JSON.stringify(Array.from(blockedSet).slice(0, 200)));
+}
+function unblockAll(){ blockedSet = new Set(); writeStore(STORE.blocked, null); }
+const PET = {
+  dog:    { label:'강아지', full:'강아지', emoji:'🐶', tint:'#FFE4D2' },
+  cat:    { label:'고양이', full:'고양이', emoji:'🐱', tint:'#FFEBC8' },
+  small:  { label:'소동물', full:'소동물(햄스터·토끼)', emoji:'🐹', tint:'#E0F4E6' },
+  exotic: { label:'조류·파충류', full:'조류·파충류', emoji:'🦜', tint:'#E1EEFF' },
+  etc:    { label:'기타', full:'기타', emoji:'🐾', tint:'#EFE6FF' }
+};
+const AD_COLORS = {
+  coral:  'linear-gradient(135deg,#FF8A65,#F2542D)',
+  pink:   'linear-gradient(135deg,#FFA3BC,#F06A92)',
+  mint:   'linear-gradient(135deg,#5FD3B6,#22A98C)',
+  blue:   'linear-gradient(135deg,#7CA9FF,#3E7CEB)',
+  purple: 'linear-gradient(135deg,#B392F7,#7E5ADB)',
+  amber:  'linear-gradient(135deg,#FFC56B,#F0912A)'
+};
+const AD_CAT_EMOJI = { '동물병원':'🏥', '애견미용실':'✂️', '펫카페':'☕', '펫샵':'🛍️', '기타':'📣' };
+const TOPIC_EMOJI = { '산책':'🚶', '사료·간식':'🦴', '동물병원':'🏥', '훈련':'🎓', '기타':'💡' };
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+function won(n){ return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+function petOf(t){ return PET[t] || PET.etc; }
+function petEmoji(t){ return petOf(t).emoji; }
+function lastDong(region){ const p = String(region||'').split(' '); return p[p.length-1] || region; }
+function shortRegion(region){ const p = String(region||'').split(' '); return p.slice(-2).join(' '); }
+function monthLabel(month){
+  const p = String(month||'').split('-');
+  if(p.length < 2) return month || '';
+  return p[0] + '년 ' + Number(p[1]) + '월';
+}
+function timeAgo(iso){
+  const t = new Date(iso).getTime();
+  if(!t) return '';
+  const diff = Math.max(0, Date.now() - t);
+  const min = Math.floor(diff / 60000);
+  if(min < 1) return '방금 전';
+  if(min < 60) return min + '분 전';
+  const h = Math.floor(min / 60);
+  if(h < 24) return h + '시간 전';
+  const d = Math.floor(h / 24);
+  if(d < 7) return d + '일 전';
+  const dt = new Date(iso);
+  return (dt.getMonth() + 1) + '.' + dt.getDate();
+}
+function heartSvg(liked){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.4-9.7-8.4C.6 9.2 2.3 5.5 6 5.5c2 0 3.6 1.1 4.5 2.6.9-1.5 2.5-2.6 4.5-2.6 3.7 0 5.4 3.7 3.7 7.1C19.2 16.6 12 21 12 21z" stroke-linejoin="round"></path></svg>';
+}
+function bubbleSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-3 2 1-4.2A8 8 0 1 1 21 12z"></path></svg>';
+}
+
+/* ==================== state ==================== */
+const state = {
+  data: INITIAL,
+  loadError: '',
+  region: localStorage.getItem('pettown_region') || DEFAULT_REGION,
+  tab: sessionStorage.getItem('pettown_tab') || 'feed',
+  petFilter: 'all',
+  infoFilter: 'all',
+  liked: new Set(),
+  myComments: new Set(),
+  openComments: new Set(),
+  admin: sessionStorage.getItem('pettown_admin') === '1' && !!sessionStorage.getItem('pettown_admin_token'),
+  adminStats: null,
+  pendingDeleteAd: null,
+  pendingDeleteComment: null,
+  sim: { areas: 12, perArea: 3, price: 30000 },
+  regionQuery: ''
+};
+let composeDraft = { type:'dog', kind:null, blob:null, previewUrl:null, coverBlob:null, mime:'', duration:0 };
+let infoDraft = { cat:'강아지' };
+let adDraft = { color:'coral', editingId:null };
+
+const blobCache = new Map();
+const pendingBlobs = new Map();
+
+/* ==================== network ==================== */
+async function apiFetch(path, opts){
+  const o = Object.assign({}, opts || {});
+  o.headers = apiHeaders(o.headers || {});
+  if(!o.cache) o.cache = 'no-store';
+  try {
+    return await fetch(apiUrl(path), o);
+  } catch(e) {
+    throw new Error('서버에 연결할 수 없어요. 설정에서 서버 주소를 확인해 주세요.');
+  }
+}
+
+async function readJson(res){
+  try { return await res.json(); } catch(e) { return {}; }
+}
+
+async function postJSON(url, body, method, extraHeaders){
+  const res = await apiFetch(url, {
+    method: method || 'POST',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, extraHeaders || {}),
+    body: JSON.stringify(body || {})
+  });
+  const data = await readJson(res);
+  if(!res.ok) throw new Error((data && data.error) || ('요청 실패 (' + res.status + ')'));
+  return data;
+}
+
+async function refreshData(){
+  try {
+    const res = await apiFetch('api/load');
+    if(!res.ok) throw new Error('load ' + res.status);
+    const d = await res.json();
+    state.data = d;
+    state.loadError = '';
+    if(d.me && d.me.nickname && !nickname()) writeStore(STORE.nick, d.me.nickname);
+    if(!Array.isArray(d.regions) || d.regions.length === 0) throw new Error('empty');
+    if(!d.regions.some(function(r){ return r.full === state.region; })){
+      const def = d.regions.find(function(r){ return r.full === (d.default_region || DEFAULT_REGION); });
+      state.region = def ? def.full : d.regions[0].full;
+    }
+    render();
+    return true;
+  } catch(e) {
+    state.loadError = (e && e.message && e.message.indexOf('서버에 연결') === 0)
+      ? e.message
+      : '동네 자랑방을 불러오지 못했어요. 서버가 켜져 있는지 확인해 주세요.';
+    render();
+    return false;
+  }
+}
+
+async function refreshMine(){
+  try {
+    const res = await apiFetch('api/mine');
+    if(!res.ok) return;
+    const d = await res.json();
+    state.liked = new Set(d.liked || []);
+    state.myComments = new Set(d.my_comments || []);
+    if(state.data) render();
+  } catch(e) {}
+}
+
+async function fetchMediaBlob(media, onProgress){
+  if(!media || !media.id) throw new Error('no media');
+  if(blobCache.has(media.id)) return blobCache.get(media.id);
+  if(pendingBlobs.has(media.id)) return pendingBlobs.get(media.id);
+  const p = (async function(){
+    const chunks = Math.max(1, Number(media.chunks || 1));
+    const results = new Array(chunks);
+    let next = 0, done = 0;
+    const worker = async function(){
+      while(true){
+        const i = next++;
+        if(i >= chunks) return;
+        const res = await apiFetch('api/media/' + encodeURIComponent(media.id) + '?i=' + i);
+        if(!res.ok) throw new Error('media ' + res.status);
+        results[i] = await res.arrayBuffer();
+        done++;
+        if(onProgress) onProgress(done, chunks);
+      }
+    };
+    const workers = [];
+    for(let w = 0; w < Math.min(4, chunks); w++) workers.push(worker());
+    await Promise.all(workers);
+    const blob = new Blob(results, { type: media.mime || 'application/octet-stream' });
+    const url = URL.createObjectURL(blob);
+    blobCache.set(media.id, url);
+    return url;
+  })();
+  pendingBlobs.set(media.id, p);
+  try { return await p; } finally { pendingBlobs.delete(media.id); }
+}
+
+/* ==================== toast / modal ==================== */
+let toastTimer = null;
+function toast(msg){
+  const root = document.getElementById('toast-root');
+  if(!root) return;
+  root.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ root.innerHTML = ''; }, 2600);
+}
+
+function openModal(html){
+  const root = document.getElementById('modal-root');
+  root.innerHTML = html;
+  document.body.classList.add('modal-open');
+}
+function closeModal(){
+  const root = document.getElementById('modal-root');
+  if(root) root.innerHTML = '';
+  if(composeDraft && composeDraft.previewUrl){
+    try { URL.revokeObjectURL(composeDraft.previewUrl); } catch(e) {}
+  }
+  composeDraft = { type:'dog', kind:null, blob:null, previewUrl:null, coverBlob:null, mime:'', duration:0 };
+  const inq = document.getElementById('inquiryModal');
+  if(!inq || inq.hidden) document.body.classList.remove('modal-open');
+}
+function openInquiry(){
+  const m = document.getElementById('inquiryModal');
+  if(m){ m.hidden = false; document.body.classList.add('modal-open'); }
+}
+function closeInquiry(){
+  const m = document.getElementById('inquiryModal');
+  if(m) m.hidden = true;
+  const root = document.getElementById('modal-root');
+  if(!root || !root.innerHTML) document.body.classList.remove('modal-open');
+}
+
+/* ==================== derived data ==================== */
+function topRanked(region){
+  if(!state.data) return { list: [], fallback: false, month: '' };
+  const all = state.data.posts.filter(function(p){ return p.category === 'feed' && p.region === region && !isBlocked(p.author); });
+  const month = state.data.month;
+  let list = all.filter(function(p){ return p.month_key === month; });
+  let fallback = false;
+  if(list.length === 0 && all.length > 0){ list = all.slice(); fallback = true; }
+  list.sort(function(a, b){
+    if(b.likes !== a.likes) return b.likes - a.likes;
+    if(b.comment_count !== a.comment_count) return b.comment_count - a.comment_count;
+    return a.created_at < b.created_at ? 1 : -1;
+  });
+  return { list: list.slice(0, 7), fallback: fallback, month: month };
+}
+
+function adsForRegion(region, includeInactive){
+  if(!state.data) return [];
+  const parts = String(region || '').split(' ');
+  const city = parts.slice(0, 2).join(' ');
+  const sido = parts[0];
+  const ads = state.data.ads.filter(function(a){
+    if(!includeInactive && !a.active) return false;
+    return a.region === region || a.region === city || a.region === sido || a.region === '전국' || !a.region;
+  });
+  function score(a){
+    if(a.region === region) return 0;
+    if(a.region === city) return 1;
+    if(a.region === sido) return 2;
+    return 3;
+  }
+  ads.sort(function(a, b){ return score(a) - score(b) || (a.created_at < b.created_at ? -1 : 1); });
+  return ads;
+}
+
+/* ==================== render ==================== */
+function render(){
+  if(!state.data){
+    document.getElementById('view').innerHTML = '<div class="empty"><div class="empty-emoji">🐾</div><div class="empty-title">동네 자랑방을 불러오는 중이에요</div>' +
+      '<p class="empty-sub">' + esc(state.loadError || '잠시만 기다려 주세요.') + '</p>' +
+      (state.loadError
+        ? '<div style="display:flex;flex-direction:column;gap:8px;max-width:260px;margin:0 auto">' +
+            '<button type="button" class="primary-btn" data-action="retry-load">다시 시도</button>' +
+            '<button type="button" class="ghost-btn" data-action="open-settings">서버 주소 설정</button>' +
+          '</div>'
+        : '') +
+      '</div>';
+    return;
+  }
+  renderRegionBar();
+  let html = '';
+  if(state.tab === 'feed') html = feedView();
+  else if(state.tab === 'top') html = topView();
+  else if(state.tab === 'info') html = infoView();
+  else html = adsView();
+  document.getElementById('view').innerHTML = html;
+  updateTabbar();
+  hydrateMedia();
+  updateSimOutputs();
+}
+
+function renderRegionBar(){
+  const bar = document.getElementById('regionbar');
+  if(!bar || !state.data) return;
+  const region = state.region;
+  const feedCount = state.data.posts.filter(function(p){ return p.category === 'feed' && p.region === region; }).length;
+  const infoCount = state.data.posts.filter(function(p){ return p.category === 'info' && p.region === region; }).length;
+  bar.innerHTML =
+    '<button class="region-chip" data-action="open-region" aria-label="동네 바꾸기">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>' +
+      '<span class="region-name">' + esc(region) + '</span><span class="chev">▾</span>' +
+    '</button>' +
+    '<span class="region-meta">자랑 ' + feedCount + ' · 정보 ' + infoCount + '</span>';
+}
+
+function updateTabbar(){
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.classList.toggle('active', btn.dataset.tab === state.tab);
+  });
+}
+
+function thumbHtml(p){
+  if(p.image_path) return '<img src="' + esc(assetUrl(p.image_path)) + '" alt="" loading="lazy">';
+  if(p.cover) return '<img data-cover="' + esc(p.cover.id) + '" data-cover-chunks="' + Number(p.cover.chunks || 1) + '" data-cover-mime="' + esc(p.cover.mime) + '" alt="">';
+  if(p.media) return '<img data-media="' + esc(p.media.id) + '" data-chunks="' + Number(p.media.chunks || 1) + '" data-mime="' + esc(p.media.mime) + '" alt="">';
+  return petEmoji(p.pet_type);
+}
+
+function mediaBlock(post){
+  if(post.media_kind === 'video' && post.media){
+    const cover = post.cover;
+    return '<div class="media-frame video-frame" data-video-box="' + esc(post.id) + '">' +
+      (cover ? '<img class="media-img" data-cover="' + esc(cover.id) + '" data-cover-chunks="' + Number(cover.chunks || 1) + '" data-cover-mime="' + esc(cover.mime) + '" alt="' + esc(post.pet_name || post.title) + ' 영상 표지">' : '') +
+      '<span class="media-badge">🎬 짧은 영상</span>' +
+      '<button type="button" class="play-btn" data-action="play-video" data-id="' + esc(post.id) + '" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>' +
+      '<div class="load-overlay" data-progress hidden><div class="spinner"></div><span>영상 불러오는 중… 0%</span></div>' +
+    '</div>';
+  }
+  if(post.media_kind === 'image' && post.media){
+    return '<div class="media-frame"><img class="media-img" data-media="' + esc(post.media.id) + '" data-chunks="' + Number(post.media.chunks || 1) + '" data-mime="' + esc(post.media.mime) + '" alt="' + esc(post.pet_name || '사진') + ' 사진"></div>';
+  }
+  if(post.image_path){
+    return '<div class="media-frame"><img class="media-img" src="' + esc(assetUrl(post.image_path)) + '" alt="' + esc(post.pet_name || '반려동물') + ' 사진" loading="lazy"></div>';
+  }
+  return '';
+}
+
+function likeBtn(post, extraClass){
+  const liked = state.liked.has(post.id);
+  return '<button type="button" class="' + (extraClass || 'act-btn like-btn') + (liked ? ' liked' : '') + '" data-like="' + esc(post.id) + '" aria-pressed="' + liked + '" aria-label="좋아요">' +
+    heartSvg(liked) + '<span data-like-count="' + esc(post.id) + '">' + post.likes + '</span></button>';
+}
+
+function commentRow(c){
+  const mine = state.myComments.has(c.id);
+  const pending = state.pendingDeleteComment === c.id;
+  return '<div class="comment">' +
+    '<span class="comment-avatar">' + esc(String(c.author || '?').slice(0, 1)) + '</span>' +
+    '<div class="comment-body"><span class="comment-author">' + esc(c.author) + '</span>' +
+      '<span class="comment-time">' + esc(timeAgo(c.created_at)) + '</span>' +
+      '<p>' + esc(c.text) + '</p></div>' +
+    (mine ? '<button type="button" class="comment-del" data-action="del-comment" data-id="' + esc(c.id) + '">' + (pending ? '삭제?' : '✕') + '</button>' : '') +
+  '</div>';
+}
+
+function commentsBlock(post){
+  const list = (post.comments || []).filter(function(c){ return !isBlocked(c.author); });
+  const total = list.length;
+  const open = state.openComments.has(post.id);
+  const preview = open ? list : list.slice(0, 1);
+  let html = '<div class="comments">';
+  if(total > 0){
+    html += preview.map(commentRow).join('');
+    if(!open && total > 1){
+      html += '<button type="button" class="more-comments" data-action="toggle-comments" data-id="' + esc(post.id) + '">댓글 ' + total + '개 모두 보기 ▾</button>';
+    } else if(open && total > 2){
+      html += '<button type="button" class="more-comments" data-action="toggle-comments" data-id="' + esc(post.id) + '">댓글 접기 ▴</button>';
+    }
+  }
+  html += '<form class="comment-form" data-comment-form="' + esc(post.id) + '">' +
+    '<input class="comment-input" name="text" placeholder="' + esc(post.pet_name ? post.pet_name + '에게 한마디…' : '댓글을 남겨보세요…') + '" maxlength="300" autocomplete="off">' +
+    '<button class="comment-send" type="submit">등록</button>' +
+  '</form></div>';
+  return html;
+}
+
+function postCard(post){
+  const pt = petOf(post.pet_type);
+  return '<article class="card post-card" data-post="' + esc(post.id) + '">' +
+    '<div class="post-head">' +
+      '<div class="avatar" style="background:' + pt.tint + '">' + thumbHtml(post) + '</div>' +
+      '<div class="who">' +
+        '<div class="who-name">' + esc(post.pet_name) + ' <span class="breed">' + esc(post.pet_breed) + ' · ' + esc(post.pet_age) + '</span></div>' +
+        '<div class="who-meta">📍 ' + esc(shortRegion(post.region)) + ' · ' + esc(timeAgo(post.created_at)) + '</div>' +
+      '</div>' +
+      '<span class="pet-badge">' + pt.emoji + ' ' + esc(pt.label) + '</span>' +
+    '</div>' +
+    mediaBlock(post) +
+    '<div class="post-actions">' +
+      likeBtn(post) +
+      '<button type="button" class="act-btn" data-action="toggle-comments" data-id="' + esc(post.id) + '" aria-label="댓글">' + bubbleSvg() + '<span>' + post.comment_count + '</span></button>' +
+      '<button type="button" class="act-btn more-btn" data-action="post-menu" data-id="' + esc(post.id) + '" aria-label="더보기">⋯</button>' +
+    '</div>' +
+    '<p class="caption"><b>' + esc(post.pet_name) + '</b>' + esc(post.caption) + '</p>' +
+    commentsBlock(post) +
+  '</article>';
+}
+
+function feedAdBanner(ad){
+  const emoji = AD_CAT_EMOJI[ad.category] || '📣';
+  return '<button type="button" class="feed-ad ad-' + esc(ad.color || 'coral') + '" data-tab="ads" aria-label="제휴 광고 보기">' +
+    '<span class="fa-ico">' + emoji + '</span>' +
+    '<span class="fa-body">' +
+      '<span class="fa-label">우리 동네 제휴 · ' + esc(ad.category) + '</span>' +
+      '<span class="fa-headline">' + esc(ad.name) + ' · ' + esc(ad.headline) + '</span>' +
+      '<span class="fa-sub">' + (ad.offer ? '🎁 ' + esc(ad.offer) + ' · ' : '') + esc(ad.region) + '</span>' +
+    '</span>' +
+    '<span class="fa-go">혜택 보기 →</span>' +
+  '</button>';
+}
+
+function feedView(){
+  const region = state.region;
+  const all = state.data.posts.filter(function(p){ return p.category === 'feed' && p.region === region && !isBlocked(p.author); });
+  const posts = all.filter(function(p){ return state.petFilter === 'all' || p.pet_type === state.petFilter; });
+  const ranked = topRanked(region);
+  const ads = adsForRegion(region);
+  const top = ranked.list[0];
+
+  let html = '';
+  if(top){
+    html += '<button type="button" class="hero-card" data-tab="top">' +
+      '<span class="hero-crown">👑</span>' +
+      '<span class="hero-text"><span class="hero-kicker">이번 달 ' + esc(lastDong(region)) + ' 1위</span>' +
+      '<span class="hero-title">' + esc(top.pet_name) + ' · ' + esc(top.pet_breed) + '</span></span>' +
+      '<span class="hero-go">❤️ ' + top.likes + ' · TOP 7 →</span>' +
+    '</button>';
+  }
+
+  let chips = '<button type="button" class="chip' + (state.petFilter === 'all' ? ' active' : '') + '" data-pet-filter="all">전체</button>';
+  Object.keys(PET).forEach(function(k){
+    chips += '<button type="button" class="chip' + (state.petFilter === k ? ' active' : '') + '" data-pet-filter="' + k + '">' + PET[k].emoji + ' ' + esc(PET[k].label) + '</button>';
+  });
+  html += '<div class="chips" role="tablist" aria-label="반려동물 종류 필터">' + chips + '</div>';
+
+  if(posts.length === 0){
+    html += '<div class="empty"><div class="empty-emoji">🐾</div>' +
+      '<div class="empty-title">' + (all.length === 0 ? '이 동네 첫 자랑을 남겨보세요!' : '이 종류의 자랑 글이 아직 없어요') + '</div>' +
+      '<p class="empty-sub">' + esc(region) + ' 반려인들의 귀여운 일상을 기다리고 있어요.</p>' +
+      '<button type="button" class="primary-btn" style="max-width:240px;margin:0 auto" data-action="open-compose-chooser">＋ 사진·영상 올리기</button>' +
+    '</div>';
+    return html;
+  }
+
+  const cards = [];
+  posts.forEach(function(p, idx){
+    cards.push(postCard(p));
+    if(idx === 1 && ads.length > 0) cards.push(feedAdBanner(ads[0]));
+    else if(idx === 4 && ads.length > 0) cards.push(feedAdBanner(ads[Math.min(1, ads.length - 1)]));
+  });
+  html += '<div class="feed-grid">' + cards.join('') + '</div>';
+  return html;
+}
+
+function podiumItem(p, rank){
+  const liked = state.liked.has(p.id);
+  return '<div class="podium-item rank-' + rank + '">' +
+    '<span class="podium-crown">' + (rank === 1 ? '👑' : rank === 2 ? '🥈' : '🥉') + '</span>' +
+    '<div class="podium-avatar">' + thumbHtml(p) + '</div>' +
+    '<div class="podium-rank">' + rank + '위</div>' +
+    '<div class="podium-name">' + esc(p.pet_name) + '</div>' +
+    '<div class="podium-sub">' + esc(p.pet_breed) + ' · ' + esc(p.pet_age) + '</div>' +
+    '<button type="button" class="podium-likes' + (liked ? ' liked' : '') + '" data-like="' + esc(p.id) + '" aria-pressed="' + liked + '" aria-label="좋아요">' +
+      heartSvg(liked) + '<span data-like-count="' + esc(p.id) + '">' + p.likes + '</span></button>' +
+  '</div>';
+}
+
+function rankRow(p, rank){
+  const liked = state.liked.has(p.id);
+  return '<div class="rank-row">' +
+    '<span class="rank-num">' + rank + '</span>' +
+    '<span class="rank-thumb">' + thumbHtml(p) + '</span>' +
+    '<div class="rank-info"><div class="rank-name">' + esc(p.pet_name) + '</div>' +
+      '<div class="rank-sub">' + esc(p.pet_breed) + ' · ' + esc(p.pet_age) + ' · ' + esc(p.author) + '</div></div>' +
+    '<button type="button" class="rank-likes' + (liked ? ' liked' : '') + '" data-like="' + esc(p.id) + '" aria-pressed="' + liked + '" aria-label="좋아요">' +
+      heartSvg(liked) + '<span data-like-count="' + esc(p.id) + '">' + p.likes + '</span></button>' +
+  '</div>';
+}
+
+function topView(){
+  const region = state.region;
+  const res = topRanked(region);
+  const list = res.list;
+  let html = '<div class="page-head">' +
+    '<p class="page-kicker">' + esc(monthLabel(res.month)) + ' · ' + esc(shortRegion(region)) + '</p>' +
+    '<h2 class="page-title">🏆 이번 달 우리 동네 TOP 7</h2>' +
+    '<p class="page-sub">' + esc(region) + '에서 이번 달 좋아요를 가장 많이 받은 자랑이에요.</p>' +
+  '</div>';
+
+  if(list.length === 0){
+    html += '<div class="empty"><div class="empty-emoji">🏆</div>' +
+      '<div class="empty-title">' + esc(lastDong(region)) + '은 아직 이번 달 자랑 글이 없어요</div>' +
+      '<p class="empty-sub">첫 자랑을 올리면 바로 TOP 7의 주인공이 될 수 있어요!</p>' +
+      '<button type="button" class="primary-btn" style="max-width:240px;margin:0 auto" data-action="open-compose-chooser">첫 자랑 올리기 🐾</button>' +
+    '</div>' +
+    '<button type="button" class="ghost-btn" data-action="open-region">📍 다른 동네 TOP 7 보기</button>';
+    return html;
+  }
+
+  html += '<div class="top-card">';
+  if(res.fallback) html += '<p class="top-note" style="margin-top:0">이번 달 새 글이 없어 그동안의 인기 자랑을 보여드려요.</p>';
+  const podium = list.length >= 3
+    ? [[list[1], 2], [list[0], 1], [list[2], 3]]
+    : list.map(function(p, i){ return [p, i + 1]; });
+  html += '<div class="podium">' + podium.map(function(pair){ return podiumItem(pair[0], pair[1]); }).join('') + '</div>';
+  html += '</div>';
+
+  if(list.length > 3){
+    html += '<div class="rank-list">' + list.slice(3).map(function(p, i){ return rankRow(p, i + 4); }).join('') + '</div>';
+  }
+  html += '<p class="top-note">매월 1일에 새로 집계돼요 · 좋아요가 많을수록 순위가 올라가요 ❤️</p>';
+  html += '<button type="button" class="ghost-btn" data-action="open-region">📍 다른 동네 TOP 7 보기</button>';
+  return html;
+}
+
+function infoCard(post){
+  const emoji = TOPIC_EMOJI[post.topic] || '💡';
+  return '<article class="info-card" data-post="' + esc(post.id) + '">' +
+    '<div class="info-top">' +
+      '<span class="topic-badge">' + emoji + ' ' + esc(post.topic || '기타') + '</span>' +
+      '<span class="info-cat">' + esc(post.info_cat) + '</span>' +
+      '<span class="info-time">' + esc(timeAgo(post.created_at)) + '</span>' +
+    '</div>' +
+    '<h3 class="info-title">' + esc(post.title) + '</h3>' +
+    '<p class="info-body">' + esc(post.caption) + '</p>' +
+    '<div class="info-author">✍️ ' + esc(post.author) + ' · ' + esc(shortRegion(post.region)) + '</div>' +
+    '<div class="post-actions">' +
+      likeBtn(post) +
+      '<button type="button" class="act-btn" data-action="toggle-comments" data-id="' + esc(post.id) + '" aria-label="댓글">' + bubbleSvg() + '<span>' + post.comment_count + '</span></button>' +
+      '<button type="button" class="act-btn more-btn" data-action="post-menu" data-id="' + esc(post.id) + '" aria-label="더보기">⋯</button>' +
+    '</div>' +
+    commentsBlock(post) +
+  '</article>';
+}
+
+function infoView(){
+  const region = state.region;
+  const cats = ['all', '강아지', '고양이', '기타'];
+  const all = state.data.posts.filter(function(p){ return p.category === 'info' && p.region === region && !isBlocked(p.author); });
+  const posts = all.filter(function(p){ return state.infoFilter === 'all' || p.info_cat === state.infoFilter; });
+
+  let html = '<div class="page-head">' +
+    '<p class="page-kicker">' + esc(shortRegion(region)) + ' 이웃의 꿀팁</p>' +
+    '<h2 class="page-title">💡 반려동물 정보 공유</h2>' +
+    '<p class="page-sub">산책 코스 · 사료/간식 · 동물병원 후기 · 훈련 팁을 나눠요.</p>' +
+  '</div>';
+
+  let chips = '';
+  cats.forEach(function(c){
+    const label = c === 'all' ? '전체' : c;
+    chips += '<button type="button" class="chip' + (state.infoFilter === c ? ' active' : '') + '" data-info-filter="' + c + '">' + label + '</button>';
+  });
+  html += '<div class="chips">' + chips + '<button type="button" class="chip" style="margin-left:auto;background:var(--accent);color:#fff;border-color:var(--accent)" data-action="open-info">✏️ 글쓰기</button></div>';
+
+  if(posts.length === 0){
+    html += '<div class="empty"><div class="empty-emoji">💡</div>' +
+      '<div class="empty-title">' + esc(lastDong(region)) + '에 아직 정보 글이 없어요</div>' +
+      '<p class="empty-sub">아는 산책 코스나 병원 후기를 첫 번째로 공유해 보세요.</p>' +
+      '<button type="button" class="primary-btn" style="max-width:240px;margin:0 auto" data-action="open-info">정보 글 쓰기 ✏️</button>' +
+    '</div>';
+  } else {
+    html += posts.map(infoCard).join('');
+  }
+  return html;
+}
+
+function adCard(ad){
+  const emoji = AD_CAT_EMOJI[ad.category] || '📣';
+  return '<article class="ad-card ad-' + esc(ad.color || 'coral') + '">' +
+    '<div class="ad-top"><span>' + emoji + ' ' + esc(ad.category) + '</span><span class="ad-sponsored">우리 동네 제휴 광고</span></div>' +
+    '<div class="ad-name">' + esc(ad.name) + '</div>' +
+    '<h3 class="ad-headline">' + esc(ad.headline) + '</h3>' +
+    '<p class="ad-desc">' + esc(ad.description) + '</p>' +
+    (ad.offer ? '<span class="ad-offer">🎁 ' + esc(ad.offer) + '</span>' : '') +
+    '<div class="ad-foot"><span>📍 ' + esc(ad.region) + '</span><span>☎️ ' + esc(ad.phone) + '</span></div>' +
+    '<button type="button" class="ad-cta" data-action="ad-click" data-id="' + esc(ad.id) + '">혜택 관심 있어요' + (ad.clicks > 0 ? ' · ' + ad.clicks + '명' : '') + '</button>' +
+  '</article>';
+}
+
+function adminAdRow(ad){
+  const pending = state.pendingDeleteAd === ad.id;
+  return '<div class="admin-ad-row">' +
+    '<div class="admin-ad-main">' +
+      '<b>' + esc(ad.name) + '</b>' +
+      '<span>' + esc(ad.category) + ' · ' + esc(ad.region) + '</span>' +
+      '<span>' + won(ad.price) + '/월 · 클릭 ' + ad.clicks + '회</span>' +
+    '</div>' +
+    '<div class="admin-ad-actions">' +
+      '<label class="mini-switch"><input type="checkbox" data-ad-active="' + esc(ad.id) + '"' + (ad.active ? ' checked' : '') + '><span>노출</span></label>' +
+      '<button type="button" class="mini-btn" data-action="open-ad-form" data-id="' + esc(ad.id) + '">수정</button>' +
+      '<button type="button" class="mini-btn danger" data-action="del-ad" data-id="' + esc(ad.id) + '">' + (pending ? '정말 삭제?' : '삭제') + '</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function adminPanelHtml(){
+  const ads = state.data.ads.slice().sort(function(a, b){ return (a.created_at < b.created_at ? -1 : 1); });
+  const activeAds = ads.filter(function(a){ return a.active; });
+  const monthly = activeAds.reduce(function(sum, a){ return sum + Number(a.price || 0); }, 0);
+  const clicks = ads.reduce(function(sum, a){ return sum + Number(a.clicks || 0); }, 0);
+  const stats = state.adminStats || {};
+  const sim = state.sim;
+  return '<section class="admin-panel">' +
+    '<div class="admin-head"><h3>🛠 광고 관리자</h3><span class="admin-badge">관리자</span></div>' +
+    '<div class="admin-stats">' +
+      '<div class="stat"><span>운영 중 광고</span><b>' + activeAds.length + '개</b></div>' +
+      '<div class="stat"><span>월 광고 수입</span><b>' + won(monthly) + '</b></div>' +
+      '<div class="stat"><span>누적 클릭</span><b>' + clicks + '회</b></div>' +
+    '</div>' +
+    '<div class="admin-stats">' +
+      '<div class="stat"><span>게시물</span><b>' + (stats.posts != null ? stats.posts : '-') + '</b></div>' +
+      '<div class="stat"><span>가입 기기</span><b>' + (stats.users != null ? stats.users : '-') + '</b></div>' +
+      '<div class="stat"><span>신고</span><b>' + (stats.reports != null ? stats.reports : 0) + '건</b></div>' +
+    '</div>' +
+    '<div class="admin-links">' +
+      '<button type="button" class="ghost-btn" data-action="admin-list" data-kind="reports">🚩 신고 목록' + (stats.reports ? ' (' + stats.reports + ')' : '') + '</button>' +
+      '<button type="button" class="ghost-btn" data-action="admin-list" data-kind="inquiries">🏪 광고 문의' + (stats.inquiries ? ' (' + stats.inquiries + ')' : '') + '</button>' +
+    '</div>' +
+    '<div class="sim-card">' +
+      '<h4>📈 수익 시뮬레이션</h4>' +
+      '<div class="sim-grid">' +
+        '<label>입점 동네 수<input type="number" min="1" max="500" value="' + Number(sim.areas) + '" data-sim="areas"></label>' +
+        '<label>동네당 광고주<input type="number" min="1" max="20" value="' + Number(sim.perArea) + '" data-sim="perArea"></label>' +
+        '<label>월 광고 단가(원)<input type="number" min="0" step="10000" value="' + Number(sim.price) + '" data-sim="price"></label>' +
+      '</div>' +
+      '<div class="sim-result"><span>월 예상 매출</span><b data-sim-out>0원</b></div>' +
+      '<p class="sim-note">회원이 늘수록 동네별 광고 슬롯과 단가를 함께 올릴 수 있어요.</p>' +
+    '</div>' +
+    '<div class="admin-ads">' + ads.map(adminAdRow).join('') + '</div>' +
+    '<button type="button" class="primary-btn" data-action="open-ad-form">＋ 새 광고 추가</button>' +
+    '<button type="button" class="ghost-btn admin-exit" data-action="exit-admin">관리자 모드 나가기</button>' +
+  '</section>';
+}
+
+function adsView(){
+  const region = state.region;
+  const ads = adsForRegion(region, false);
+  let html = '<div class="page-head">' +
+    '<p class="page-kicker">' + esc(shortRegion(region)) + ' 반려인 제휴</p>' +
+    '<h2 class="page-title">📣 동네 제휴 · 광고</h2>' +
+    '<p class="page-sub">' + esc(region) + ' 이웃 반려동물에게 딱 맞는 병원 · 미용실 · 펫카페 혜택이에요.</p>' +
+  '</div>';
+
+  html += '<button type="button" class="inquiry-cta" data-action="open-inquiry">' +
+    '<span class="inquiry-ic">🏪</span>' +
+    '<span class="inquiry-txt"><b>우리 가게 광고 문의</b><span>동물병원 · 미용실 · 펫카페를 동네 배너로 소개해 드려요</span></span>' +
+    '<span class="inquiry-arrow">→</span>' +
+  '</button>';
+
+  if(ads.length === 0){
+    html += '<div class="empty"><div class="empty-emoji">📣</div>' +
+      '<div class="empty-title">' + esc(lastDong(region)) + ' 제휴 광고주를 모시고 있어요</div>' +
+      '<p class="empty-sub">관리자 모드에서 이 동네 광고를 추가하면 바로 보여요.</p>' +
+    '</div>';
+  } else {
+    html += '<div class="ad-grid">' + ads.map(adCard).join('') + '</div>';
+  }
+
+  html += '<div class="admin-toggle">' +
+    '<div>관리자 모드<small>광고 추가 · 노출 관리 · 수익 시뮬레이션</small></div>' +
+    '<label class="switch"><input type="checkbox" id="adminToggle"' + (state.admin ? ' checked' : '') + ' aria-label="관리자 모드"><i></i></label>' +
+  '</div>';
+
+  if(state.admin) html += adminPanelHtml();
+  return html;
+}
+
+/* ==================== media hydration ==================== */
+function hydrateMedia(){
+  document.querySelectorAll('img[data-media]:not([data-loaded])').forEach(function(img){
+    img.dataset.loaded = '1';
+    const id = img.dataset.media;
+    const chunks = Number(img.dataset.chunks || 1);
+    const mime = img.dataset.mime || 'image/jpeg';
+    fetchMediaBlob({ id: id, chunks: chunks, mime: mime }).then(function(url){
+      img.src = url;
+    }).catch(function(){});
+  });
+  document.querySelectorAll('img[data-cover]:not([data-loaded])').forEach(function(img){
+    img.dataset.loaded = '1';
+    const id = img.dataset.cover;
+    if(!id){ img.remove(); return; }
+    const chunks = Number(img.dataset.coverChunks || 1);
+    const mime = img.dataset.coverMime || 'image/jpeg';
+    fetchMediaBlob({ id: id, chunks: chunks, mime: mime }).then(function(url){
+      img.src = url;
+    }).catch(function(){ img.remove(); });
+  });
+}
+
+function updateSimOutputs(){
+  const out = document.querySelector('[data-sim-out]');
+  if(!out) return;
+  const sim = state.sim;
+  const val = Math.max(0, Number(sim.areas) || 0) * Math.max(0, Number(sim.perArea) || 0) * Math.max(0, Number(sim.price) || 0);
+  out.textContent = won(val);
+}
+
+/* ==================== like ==================== */
+function paintLike(postId){
+  const post = state.data.posts.find(function(p){ return p.id === postId; });
+  if(!post) return;
+  const liked = state.liked.has(postId);
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    if(btn.dataset.like !== postId) return;
+    btn.classList.toggle('liked', liked);
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    const svg = btn.querySelector('svg');
+    if(svg) svg.outerHTML = heartSvg(liked);
+  });
+  document.querySelectorAll('[data-like-count]').forEach(function(el){
+    if(el.dataset.likeCount === postId) el.textContent = post.likes;
+  });
+}
+
+async function doLike(postId){
+  if(!state.data) return;
+  const post = state.data.posts.find(function(p){ return p.id === postId; });
+  if(!post) return;
+  const wasLiked = state.liked.has(postId);
+  if(wasLiked) state.liked.delete(postId); else state.liked.add(postId);
+  post.likes += wasLiked ? -1 : 1;
+  paintLike(postId);
+  try {
+    const res = await postJSON('api/posts/' + encodeURIComponent(postId) + '/like', {});
+    if(res.liked) state.liked.add(postId); else state.liked.delete(postId);
+    post.likes = res.likes;
+    paintLike(postId);
+    if(state.tab === 'top') render();
+  } catch(err) {
+    if(wasLiked) state.liked.add(postId); else state.liked.delete(postId);
+    post.likes += wasLiked ? 1 : -1;
+    paintLike(postId);
+    toast('좋아요를 저장하지 못했어요. 보기 전용일 수 있어요.');
+  }
+}
+
+/* ==================== comments ==================== */
+function toggleComments(id){
+  if(state.openComments.has(id)) state.openComments.delete(id);
+  else state.openComments.add(id);
+  render();
+}
+
+async function submitComment(form){
+  const postId = form.dataset.commentForm;
+  const input = form.querySelector('input[name="text"]');
+  const text = (input && input.value || '').trim();
+  if(!text){ toast('댓글을 입력해주세요 💬'); return; }
+  const btn = form.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  try {
+    await postJSON('api/posts/' + encodeURIComponent(postId) + '/comments', { text: text });
+    state.openComments.add(postId);
+    await refreshData();
+    await refreshMine();
+    toast('댓글을 남겼어요 💬');
+  } catch(err) {
+    toast(err.message || '댓글 등록에 실패했어요');
+    if(btn) btn.disabled = false;
+  }
+}
+
+async function deleteComment(cid){
+  if(state.pendingDeleteComment !== cid){
+    state.pendingDeleteComment = cid;
+    render();
+    toast('한 번 더 누르면 댓글이 삭제돼요');
+    return;
+  }
+  state.pendingDeleteComment = null;
+  try {
+    const res = await apiFetch('api/comments/' + encodeURIComponent(cid), { method: 'DELETE' });
+    if(!res.ok) throw new Error();
+    toast('댓글을 삭제했어요');
+    await refreshData();
+    await refreshMine();
+  } catch(err) {
+    toast('댓글을 삭제하지 못했어요');
+    render();
+  }
+}
+
+/* ==================== video ==================== */
+async function playVideo(postId){
+  const post = state.data.posts.find(function(p){ return p.id === postId; });
+  const box = document.querySelector('[data-video-box="' + (window.CSS && CSS.escape ? CSS.escape(postId) : postId) + '"]');
+  if(!post || !post.media || !box) return;
+  const overlay = box.querySelector('[data-progress]');
+  const label = overlay ? overlay.querySelector('span') : null;
+  if(overlay) overlay.hidden = false;
+  const playBtn = box.querySelector('.play-btn');
+  if(playBtn) playBtn.style.display = 'none';
+  if(label) label.textContent = '영상 불러오는 중… 0%';
+  try {
+    const url = await fetchMediaBlob(post.media, function(done, total){
+      if(label) label.textContent = '영상 불러오는 중… ' + Math.round(done / total * 100) + '%';
+    });
+    box.innerHTML = '<video class="media-video" controls autoplay playsinline src="' + url + '"></video>';
+    const v = box.querySelector('video');
+    if(v) { const pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }
+  } catch(err) {
+    if(overlay) overlay.hidden = true;
+    if(playBtn) playBtn.style.display = '';
+    toast('영상을 불러오지 못했어요');
+  }
+}
+
+/* ==================== ads ==================== */
+async function adClick(id){
+  try {
+    const res = await postJSON('api/ads/' + encodeURIComponent(id) + '/click', {});
+    const ad = state.data.ads.find(function(a){ return a.id === id; });
+    if(ad) ad.clicks = res.clicks;
+    toast('관심 표시를 남겼어요! 매장에 이 배너를 보여주세요 🎁');
+    render();
+  } catch(err) {
+    toast('잠시 후 다시 시도해주세요');
+  }
+}
+
+async function deleteAd(id){
+  if(state.pendingDeleteAd !== id){
+    state.pendingDeleteAd = id;
+    render();
+    toast('한 번 더 누르면 광고가 삭제돼요');
+    return;
+  }
+  state.pendingDeleteAd = null;
+  try {
+    const res = await apiFetch('api/ads/' + encodeURIComponent(id), { method: 'DELETE', headers: adminHeaders() });
+    if(!res.ok) throw new Error();
+    toast('광고를 삭제했어요');
+    await refreshData();
+  } catch(err) {
+    toast('광고를 삭제하지 못했어요');
+    render();
+  }
+}
+
+function adRegionOptions(selected){
+  const ordered = ['전국'];
+  (state.data.regions || []).forEach(function(r){
+    [r.full, r.sido + ' ' + r.sigungu, r.sido].forEach(function(v){
+      if(ordered.indexOf(v) === -1) ordered.push(v);
+    });
+  });
+  if(selected && ordered.indexOf(selected) === -1) ordered.push(selected);
+  return ordered.map(function(v){
+    return '<option value="' + esc(v) + '"' + (v === selected ? ' selected' : '') + '>' + esc(v) + '</option>';
+  }).join('');
+}
+
+/* ==================== modals: HTML ==================== */
+function openRegionModal(){
+  state.regionQuery = '';
+  openModal(
+    '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="동네 선택">' +
+      '<div class="sheet-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">📍 동네 선택</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+      '<div class="field"><input id="regionSearch" type="search" placeholder="동네 이름 검색 (예: 능곡동, 성수동)" autocomplete="off"></div>' +
+      '<div id="regionList"></div>' +
+      '<form id="addRegionForm" class="add-region" autocomplete="off">' +
+        '<div class="sheet-sub-title">＋ 없는 동네 직접 추가</div>' +
+        '<div class="field-row3">' +
+          '<div class="field"><span>시/도</span><input name="sido" placeholder="경기도" maxlength="20" required></div>' +
+          '<div class="field"><span>시/군/구</span><input name="sigungu" placeholder="시흥시" maxlength="20" required></div>' +
+          '<div class="field"><span>동</span><input name="dong" placeholder="대야동" maxlength="20" required></div>' +
+        '</div>' +
+        '<button type="submit" class="ghost-btn">추가하고 이 동네로 선택</button>' +
+      '</form>' +
+    '</div></div>'
+  );
+  renderRegionList();
+}
+
+function renderRegionList(){
+  const box = document.getElementById('regionList');
+  if(!box || !state.data) return;
+  const q = (state.regionQuery || '').trim().toLowerCase();
+  const regions = (state.data.regions || []).filter(function(r){
+    return !q || r.full.toLowerCase().indexOf(q) !== -1;
+  });
+  if(regions.length === 0){
+    box.innerHTML = '<p class="hint">검색 결과가 없어요. 아래에서 직접 추가해 보세요!</p>';
+    return;
+  }
+  const groups = new Map();
+  regions.forEach(function(r){
+    const key = r.sido + ' ' + r.sigungu;
+    if(!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  });
+  let html = '';
+  groups.forEach(function(list, key){
+    html += '<div class="region-group"><p class="region-group-name">' + esc(key) + '</p><div class="region-grid">';
+    list.forEach(function(r){
+      const active = r.full === state.region;
+      const isDef = r.full === DEFAULT_REGION;
+      html += '<button type="button" class="region-opt' + (active ? ' active' : '') + '" data-action="pick-region" data-region="' + esc(r.full) + '">' +
+        esc(r.dong) +
+        (isDef ? '<span class="def">기본</span>' : '') +
+        (active ? ' ✓' : '') +
+      '</button>';
+    });
+    html += '</div></div>';
+  });
+  box.innerHTML = html;
+}
+
+function pickRegion(full){
+  if(!full) return;
+  state.region = full;
+  localStorage.setItem('pettown_region', full);
+  closeModal();
+  render();
+  toast('📍 ' + full + '로 동네를 바꿨어요');
+}
+
+async function submitAddRegion(form){
+  const fd = new FormData(form);
+  const sido = String(fd.get('sido') || '').trim();
+  const sigungu = String(fd.get('sigungu') || '').trim();
+  const dong = String(fd.get('dong') || '').trim();
+  if(!sido || !sigungu || !dong){ toast('시/도, 시/군/구, 동을 모두 입력해주세요'); return; }
+  try {
+    const res = await postJSON('api/regions', { sido: sido, sigungu: sigungu, dong: dong });
+    if(state.data && res.regions) state.data.regions = res.regions;
+    state.region = res.region.full;
+    localStorage.setItem('pettown_region', state.region);
+    closeModal();
+    await refreshData();
+    toast('📍 ' + res.region.full + '을 추가했어요');
+  } catch(err) {
+    toast(err.message || '동네를 추가하지 못했어요');
+  }
+}
+
+function chooserModalHtml(){
+  return '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="글쓰기 선택">' +
+    '<div class="sheet-handle"></div>' +
+    '<div class="sheet-head"><h2 class="sheet-title">무엇을 남겨볼까요?</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+    '<p class="hint">📍 ' + esc(state.region) + '에 올라가요</p>' +
+    '<button type="button" class="choice-btn" data-action="open-compose">' +
+      '<span class="choice-ico">🐾</span>' +
+      '<span class="choice-body"><b>반려동물 자랑 올리기</b><span>사진 · 짧은 영상 · 좋아요 · 댓글로 자랑해요</span></span>' +
+      '<span class="choice-arrow">→</span>' +
+    '</button>' +
+    '<button type="button" class="choice-btn info" data-action="open-info">' +
+      '<span class="choice-ico">💡</span>' +
+      '<span class="choice-body"><b>정보 공유 글쓰기</b><span>산책 코스 · 사료/간식 · 동물병원 후기 · 훈련 팁</span></span>' +
+      '<span class="choice-arrow">→</span>' +
+    '</button>' +
+    '<button type="button" class="ghost-btn" data-action="close-modal" style="margin-top:6px">닫기</button>' +
+  '</div></div>';
+}
+
+function composeModalHtml(){
+  let types = '';
+  Object.keys(PET).forEach(function(k){
+    types += '<button type="button" class="chip' + (composeDraft.type === k ? ' active' : '') + '" data-action="pick-pettype" data-type="' + k + '">' + PET[k].emoji + ' ' + esc(PET[k].full) + '</button>';
+  });
+  return '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="자랑 글쓰기">' +
+    '<div class="sheet-handle"></div>' +
+    '<div class="sheet-head"><h2 class="sheet-title">🐾 우리 아이 자랑하기</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+    '<p class="hint" style="margin-top:-6px">📍 <b>' + esc(state.region) + '</b>에 올라가요</p>' +
+    '<form id="composeForm" autocomplete="off">' +
+      '<div class="field"><span>사진 · 짧은 영상</span>' +
+        '<div class="media-pick">' +
+          '<button type="button" class="pick-btn" data-action="pick-image">📷 사진</button>' +
+          '<button type="button" class="pick-btn" data-action="pick-video">🎬 짧은 영상</button>' +
+        '</div>' +
+        '<input type="file" id="fileImage" accept="image/*" hidden>' +
+        '<input type="file" id="fileVideo" accept="video/*" hidden>' +
+        '<p class="hint" style="margin:2px 0 0">사진은 자동으로 가볍게 압축돼요 · 영상은 15초 내외, 8MB 이하</p>' +
+        '<div id="mediaPreview"></div>' +
+      '</div>' +
+      '<div class="field"><span>반려동물 종류</span><div class="chips wrap" id="petTypeChips">' + types + '</div></div>' +
+      '<div class="field-row3">' +
+        '<div class="field"><span>이름 *</span><input id="cName" maxlength="20" placeholder="초코"></div>' +
+        '<div class="field"><span>품종 *</span><input id="cBreed" maxlength="30" placeholder="말티즈"></div>' +
+        '<div class="field"><span>나이 *</span><input id="cAge" maxlength="10" placeholder="3살"></div>' +
+      '</div>' +
+      '<div class="field"><span>한 줄 자랑 *</span><textarea id="cCaption" maxlength="1000" placeholder="오늘의 귀여운 순간을 자랑해 주세요! 🐾"></textarea></div>' +
+      '<div class="field"><span>보호자 닉네임 (선택)</span><input id="cAuthor" maxlength="20" placeholder="예: 초코맘"></div>' +
+      '<p class="form-error" id="composeError" hidden></p>' +
+      '<div class="upload-progress" id="composeProgress" hidden><div class="bar"><i></i></div><span class="progress-text"></span></div>' +
+      '<button type="submit" class="primary-btn" id="composeSubmit">올리기 🐾</button>' +
+    '</form>' +
+  '</div></div>';
+}
+
+function infoModalHtml(){
+  let cats = '';
+  ['강아지', '고양이', '기타'].forEach(function(c){
+    cats += '<button type="button" class="chip' + (infoDraft.cat === c ? ' active' : '') + '" data-action="pick-info-cat" data-cat="' + c + '">' + c + '</button>';
+  });
+  let topics = '';
+  (state.data.info_topics || ['산책', '사료·간식', '동물병원', '훈련', '기타']).forEach(function(t){
+    topics += '<option value="' + esc(t) + '">' + esc(t) + '</option>';
+  });
+  return '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="정보 글쓰기">' +
+    '<div class="sheet-handle"></div>' +
+    '<div class="sheet-head"><h2 class="sheet-title">💡 정보 공유 글쓰기</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+    '<p class="hint" style="margin-top:-6px">📍 <b>' + esc(state.region) + '</b> 이웃에게 공유돼요</p>' +
+    '<form id="infoForm" autocomplete="off">' +
+      '<div class="field"><span>반려동물 카테고리</span><div class="chips wrap" id="infoCatChips">' + cats + '</div></div>' +
+      '<div class="field"><span>주제</span><select id="iTopic">' + topics + '</select></div>' +
+      '<div class="field"><span>제목 *</span><input id="iTitle" maxlength="100" placeholder="예: 능곡천변 강아지 산책 코스 추천"></div>' +
+      '<div class="field"><span>내용 *</span><textarea id="iBody" maxlength="1500" placeholder="우리 동네 이웃에게 도움이 될 정보를 나눠주세요."></textarea></div>' +
+      '<div class="field"><span>닉네임 (선택)</span><input id="iAuthor" maxlength="20" placeholder="예: 능곡동 견주"></div>' +
+      '<p class="form-error" id="infoError" hidden></p>' +
+      '<button type="submit" class="primary-btn">올리기 💡</button>' +
+    '</form>' +
+  '</div></div>';
+}
+
+function adFormModalHtml(){
+  const editing = adDraft.editingId ? state.data.ads.find(function(a){ return a.id === adDraft.editingId; }) : null;
+  const cats = ['동물병원', '애견미용실', '펫카페', '펫샵', '기타'];
+  let catOpts = '';
+  cats.forEach(function(c){
+    catOpts += '<option' + (editing && editing.category === c ? ' selected' : '') + '>' + c + '</option>';
+  });
+  let colors = '';
+  Object.keys(AD_COLORS).forEach(function(c){
+    colors += '<button type="button" class="color-dot' + (adDraft.color === c ? ' active' : '') + '" data-action="pick-ad-color" data-color="' + c + '" style="background:' + AD_COLORS[c] + '" aria-label="' + c + ' 색상"></button>';
+  });
+  return '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="광고 등록">' +
+    '<div class="sheet-handle"></div>' +
+    '<div class="sheet-head"><h2 class="sheet-title">' + (editing ? '📣 광고 수정' : '📣 새 광고 추가') + '</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+    '<form id="adForm" autocomplete="off">' +
+      '<div class="field"><span>가게 이름 *</span><input id="adName" maxlength="40" value="' + esc(editing ? editing.name : '') + '" placeholder="예: 스마일 동물병원"></div>' +
+      '<div class="field-row">' +
+        '<div class="field"><span>업종</span><select id="adCategory">' + catOpts + '</select></div>' +
+        '<div class="field"><span>노출 지역</span><select id="adRegion">' + adRegionOptions(editing ? editing.region : state.region) + '</select></div>' +
+      '</div>' +
+      '<div class="field"><span>한 줄 광고 문구 *</span><input id="adHeadline" maxlength="60" value="' + esc(editing ? editing.headline : '') + '" placeholder="예: 능곡동 주민 첫 건강검진 20% 할인"></div>' +
+      '<div class="field"><span>소개</span><textarea id="adDescription" maxlength="120" placeholder="가게 소개를 적어주세요">' + esc(editing ? editing.description : '') + '</textarea></div>' +
+      '<div class="field-row">' +
+        '<div class="field"><span>혜택 배지</span><input id="adOffer" maxlength="30" value="' + esc(editing ? editing.offer : '') + '" placeholder="예: 첫 방문 20%"></div>' +
+        '<div class="field"><span>전화번호</span><input id="adPhone" maxlength="24" value="' + esc(editing ? editing.phone : '') + '" placeholder="031-000-0000"></div>' +
+      '</div>' +
+      '<div class="field-row">' +
+        '<div class="field"><span>월 광고료(원)</span><input id="adPrice" type="number" min="0" step="10000" value="' + Number(editing ? editing.price : 30000) + '"></div>' +
+        '<div class="field"><span>배너 색상</span><div class="color-row" id="adColors">' + colors + '</div></div>' +
+      '</div>' +
+      '<label class="check-row"><input type="checkbox" id="adActive"' + (!editing || editing.active ? ' checked' : '') + '><span>지금 바로 노출하기</span></label>' +
+      '<p class="form-error" id="adError" hidden></p>' +
+      '<button type="submit" class="primary-btn">' + (editing ? '광고 수정하기' : '광고 추가하기 📣') + '</button>' +
+    '</form>' +
+  '</div></div>';
+}
+
+function openComposeModal(){
+  composeDraft = { type:'dog', kind:null, blob:null, previewUrl:null, coverBlob:null, mime:'', duration:0 };
+  infoDraft.cat = '강아지';
+  openModal(composeModalHtml());
+}
+function openInfoModal(){
+  infoDraft = { cat:'강아지' };
+  openModal(infoModalHtml());
+}
+function openAdFormModal(adId){
+  const ad = adId ? state.data.ads.find(function(a){ return a.id === adId; }) : null;
+  adDraft = { color: ad ? (ad.color || 'coral') : 'coral', editingId: ad ? ad.id : null };
+  openModal(adFormModalHtml());
+}
+
+/* ==================== compose: media pick ==================== */
+function setPetType(type){
+  composeDraft.type = type;
+  document.querySelectorAll('[data-action="pick-pettype"]').forEach(function(btn){
+    btn.classList.toggle('active', btn.dataset.type === type);
+  });
+}
+function setInfoCat(cat){
+  infoDraft.cat = cat;
+  document.querySelectorAll('[data-action="pick-info-cat"]').forEach(function(btn){
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+}
+function setAdColor(color){
+  adDraft.color = color;
+  document.querySelectorAll('[data-action="pick-ad-color"]').forEach(function(btn){
+    btn.classList.toggle('active', btn.dataset.color === color);
+  });
+}
+
+function clearMedia(silent){
+  if(composeDraft.previewUrl){
+    try { URL.revokeObjectURL(composeDraft.previewUrl); } catch(e) {}
+  }
+  composeDraft.kind = null;
+  composeDraft.blob = null;
+  composeDraft.previewUrl = null;
+  composeDraft.coverBlob = null;
+  composeDraft.mime = '';
+  composeDraft.duration = 0;
+  if(!silent) renderComposeMedia();
+}
+
+function renderComposeMedia(){
+  const box = document.getElementById('mediaPreview');
+  if(!box) return;
+  if(!composeDraft.blob){ box.innerHTML = ''; return; }
+  if(composeDraft.kind === 'image'){
+    box.innerHTML = '<div class="media-preview"><img src="' + composeDraft.previewUrl + '" alt="선택한 사진">' +
+      '<button type="button" class="media-remove" data-action="clear-media">✕ 빼기</button></div>';
+  } else {
+    box.innerHTML = '<div class="media-preview"><video src="' + composeDraft.previewUrl + '" controls muted playsinline></video>' +
+      '<button type="button" class="media-remove" data-action="clear-media">✕ 빼기</button></div>' +
+      '<p class="hint">🎬 ' + composeDraft.duration.toFixed(1) + '초 영상 · 약 ' + Math.max(1, Math.round(composeDraft.blob.size / 1024)) + 'KB</p>';
+  }
+}
+
+function loadImageEl(file){
+  return new Promise(function(resolve, reject){
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function(){ resolve({ img: img, url: url }); };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('이 사진은 브라우저에서 열 수 없어요. JPG/PNG로 올려주세요.')); };
+    img.src = url;
+  });
+}
+
+async function compressImage(file){
+  const loaded = await loadImageEl(file);
+  try {
+    const img = loaded.img;
+    let w = img.naturalWidth, h = img.naturalHeight;
+    const max = 1080;
+    if(Math.max(w, h) > max){
+      const s = max / Math.max(w, h);
+      w = Math.round(w * s); h = Math.round(h * s);
+    }
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const target = 120 * 1024;
+    let quality = 0.82;
+    let blob = null;
+    for(let attempt = 0; attempt < 8; attempt++){
+      canvas.width = w; canvas.height = h;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      blob = await new Promise(function(r){ canvas.toBlob(r, 'image/jpeg', quality); });
+      if(blob && blob.size <= target) break;
+      if(quality > 0.45){ quality -= 0.1; }
+      else { w = Math.round(w * 0.8); h = Math.round(h * 0.8); quality = 0.72; }
+    }
+    if(!blob) throw new Error('사진 변환에 실패했어요');
+    return blob;
+  } finally {
+    URL.revokeObjectURL(loaded.url);
+  }
+}
+
+function probeVideo(file){
+  return new Promise(function(resolve, reject){
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video');
+    v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+    let finished = false;
+    function fail(){
+      if(finished) return;
+      finished = true;
+      URL.revokeObjectURL(url);
+      reject(new Error('영상 파일을 읽을 수 없어요. MP4로 올려주세요.'));
+    }
+    v.onerror = fail;
+    v.onloadedmetadata = function(){
+      const dur = v.duration || 0;
+      if(!isFinite(dur) || dur <= 0){ fail(); return; }
+      v.currentTime = Math.min(0.2, dur * 0.15);
+    };
+    v.onseeked = function(){
+      if(finished) return;
+      finished = true;
+      const dur = isFinite(v.duration) ? v.duration : 0;
+      try {
+        const w = 480;
+        const h = Math.max(1, Math.round(w * ((v.videoHeight || 360) / (v.videoWidth || 480))));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(v, 0, 0, w, h);
+        c.toBlob(function(b){ resolve({ duration: dur, coverBlob: b, objectUrl: url }); }, 'image/jpeg', 0.72);
+      } catch(e) {
+        resolve({ duration: dur, coverBlob: null, objectUrl: url });
+      }
+    };
+    setTimeout(function(){ if(!finished) fail(); }, 8000);
+  });
+}
+
+async function handleImagePick(file){
+  if(!file) return;
+  if(file.type && file.type.indexOf('image/') !== 0){ toast('사진 파일만 고를 수 있어요'); return; }
+  try {
+    toast('사진을 가볍게 압축하는 중…');
+    const blob = await compressImage(file);
+    clearMedia(true);
+    composeDraft.kind = 'image';
+    composeDraft.blob = blob;
+    composeDraft.mime = 'image/jpeg';
+    composeDraft.previewUrl = URL.createObjectURL(blob);
+    composeDraft.duration = 0;
+    renderComposeMedia();
+    toast('사진이 준비됐어요 ✨');
+  } catch(err) {
+    toast(err.message || '사진을 불러오지 못했어요');
+  }
+}
+
+async function handleVideoPick(file){
+  if(!file) return;
+  if(file.type && file.type.indexOf('video/') !== 0){ toast('영상 파일만 고를 수 있어요'); return; }
+  if(file.size > 8 * 1024 * 1024){ toast('영상은 8MB 이하(15초 내외)만 올릴 수 있어요'); return; }
+  try {
+    toast('짧은 영상을 확인하는 중…');
+    const meta = await probeVideo(file);
+    if(!meta.duration || meta.duration > 20){
+      try { URL.revokeObjectURL(meta.objectUrl); } catch(e) {}
+      toast('15초 내외(최대 20초) 짧은 영상만 올려주세요');
+      return;
+    }
+    clearMedia(true);
+    composeDraft.kind = 'video';
+    composeDraft.blob = file;
+    composeDraft.mime = file.type || 'video/mp4';
+    composeDraft.previewUrl = meta.objectUrl;
+    composeDraft.coverBlob = meta.coverBlob;
+    composeDraft.duration = meta.duration;
+    renderComposeMedia();
+    toast('영상이 준비됐어요 🎬');
+  } catch(err) {
+    toast(err.message || '영상을 불러오지 못했어요');
+  }
+}
+
+async function uploadBlob(blob, kind, onProgress){
+  const start = await postJSON('api/uploads/start', { kind: kind, mime: blob.type || 'application/octet-stream', size: blob.size });
+  const uid = start.upload_id;
+  const total = Math.max(1, Math.ceil(blob.size / CHUNK_SIZE));
+  for(let i = 0; i < total; i++){
+    const part = blob.slice(i * CHUNK_SIZE, Math.min((i + 1) * CHUNK_SIZE, blob.size));
+    const res = await apiFetch('api/uploads/' + encodeURIComponent(uid) + '/chunks/' + i, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/octet-stream' },
+      body: part
+    });
+    if(!res.ok){
+      let msg = '조각 업로드에 실패했어요';
+      try { const j = await res.json(); if(j && j.error) msg = j.error; } catch(e) {}
+      throw new Error(msg);
+    }
+    if(onProgress) onProgress(i + 1, total);
+  }
+  const done = await postJSON('api/uploads/' + encodeURIComponent(uid) + '/complete', {});
+  return done.media;
+}
+
+async function submitCompose(){
+  if(!state.data) return;
+  const errEl = document.getElementById('composeError');
+  function showErr(m){
+    if(errEl){ errEl.textContent = m; errEl.hidden = false; }
+    toast(m);
+  }
+  const name = ((document.getElementById('cName') || {}).value || '').trim();
+  const breed = ((document.getElementById('cBreed') || {}).value || '').trim();
+  const age = ((document.getElementById('cAge') || {}).value || '').trim();
+  const caption = ((document.getElementById('cCaption') || {}).value || '').trim();
+  const author = ((document.getElementById('cAuthor') || {}).value || '').trim();
+  if(!name) return showErr('반려동물 이름을 입력해주세요 🐾');
+  if(!breed) return showErr('품종을 입력해주세요 (예: 말티즈)');
+  if(!age) return showErr('나이를 입력해주세요 (예: 3살)');
+  if(!caption) return showErr('한 줄 자랑을 적어주세요 ✏️');
+  if(errEl) errEl.hidden = true;
+
+  const submitBtn = document.getElementById('composeSubmit');
+  const prog = document.getElementById('composeProgress');
+  const bar = prog ? prog.querySelector('.bar i') : null;
+  const ptxt = prog ? prog.querySelector('.progress-text') : null;
+  function setProg(pct, text){
+    if(!prog) return;
+    prog.hidden = false;
+    if(bar) bar.style.width = pct + '%';
+    if(ptxt) ptxt.textContent = text || '';
+  }
+  if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '올리는 중…'; }
+
+  try {
+    let media = null, cover = null;
+    if(composeDraft.blob){
+      const isVideo = composeDraft.kind === 'video';
+      setProg(1, isVideo ? '영상을 올리는 중… 0%' : '사진을 올리는 중…');
+      media = await uploadBlob(composeDraft.blob, composeDraft.kind, function(done, total){
+        const pct = Math.round(done / total * 88);
+        setProg(pct, isVideo ? '영상을 올리는 중… ' + Math.round(done / total * 100) + '%' : '사진을 올리는 중…');
+      });
+      if(isVideo && composeDraft.coverBlob){
+        setProg(92, '영상 표지 올리는 중…');
+        cover = await uploadBlob(composeDraft.coverBlob, 'cover', null);
+      }
+      setProg(96, '게시물 정리 중…');
+    }
+    const payload = {
+      category: 'feed',
+      region: state.region,
+      pet_type: composeDraft.type,
+      pet_name: name,
+      pet_breed: breed,
+      pet_age: age,
+      caption: caption,
+      author: author,
+      media_kind: media ? composeDraft.kind : '',
+      media_id: media ? media.id : '',
+      cover_id: cover ? cover.id : ''
+    };
+    await postJSON('api/posts', payload);
+    closeModal();
+    clearMedia(true);
+    toast('자랑 글이 올라갔어요! 🐾');
+    state.tab = 'feed';
+    state.petFilter = 'all';
+    sessionStorage.setItem('pettown_tab', 'feed');
+    await refreshData();
+    window.scrollTo(0, 0);
+  } catch(err) {
+    if(errEl){ errEl.textContent = err.message || '업로드에 실패했어요. 다시 시도해주세요.'; errEl.hidden = false; }
+    toast(err.message || '업로드에 실패했어요');
+    if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = '올리기 🐾'; }
+  }
+}
+
+async function submitInfo(){
+  const errEl = document.getElementById('infoError');
+  function showErr(m){
+    if(errEl){ errEl.textContent = m; errEl.hidden = false; }
+    toast(m);
+  }
+  const title = ((document.getElementById('iTitle') || {}).value || '').trim();
+  const body = ((document.getElementById('iBody') || {}).value || '').trim();
+  const author = ((document.getElementById('iAuthor') || {}).value || '').trim();
+  const topic = ((document.getElementById('iTopic') || {}).value || '기타');
+  if(!title) return showErr('제목을 입력해주세요');
+  if(!body) return showErr('내용을 입력해주세요');
+  if(errEl) errEl.hidden = true;
+  try {
+    await postJSON('api/posts', {
+      category: 'info', region: state.region, info_cat: infoDraft.cat, topic: topic,
+      title: title, caption: body, author: author
+    });
+    closeModal();
+    toast('정보 글이 올라갔어요 💡');
+    state.tab = 'info';
+    state.infoFilter = 'all';
+    sessionStorage.setItem('pettown_tab', 'info');
+    await refreshData();
+    window.scrollTo(0, 0);
+  } catch(err) {
+    showErr(err.message || '정보 글을 올리지 못했어요');
+  }
+}
+
+async function submitAdForm(){
+  const errEl = document.getElementById('adError');
+  const name = ((document.getElementById('adName') || {}).value || '').trim();
+  const category = ((document.getElementById('adCategory') || {}).value || '동물병원');
+  const region = ((document.getElementById('adRegion') || {}).value || '전국');
+  const headline = ((document.getElementById('adHeadline') || {}).value || '').trim();
+  const description = ((document.getElementById('adDescription') || {}).value || '').trim();
+  const offer = ((document.getElementById('adOffer') || {}).value || '').trim();
+  const phone = ((document.getElementById('adPhone') || {}).value || '').trim();
+  const price = Number(((document.getElementById('adPrice') || {}).value || 0));
+  const active = !!((document.getElementById('adActive') || {}).checked);
+  if(!name || !headline){
+    if(errEl){ errEl.textContent = '가게 이름과 한 줄 광고 문구를 입력해주세요'; errEl.hidden = false; }
+    toast('가게 이름과 광고 문구를 입력해주세요');
+    return;
+  }
+  const payload = {
+    name: name, category: category, region: region, headline: headline,
+    description: description, offer: offer, phone: phone,
+    price: price, color: adDraft.color, active: active
+  };
+  try {
+    if(adDraft.editingId){
+      await postJSON('api/ads/' + encodeURIComponent(adDraft.editingId), payload, 'PATCH', adminHeaders());
+      toast('광고를 수정했어요');
+    } else {
+      await postJSON('api/ads', payload, 'POST', adminHeaders());
+      toast('새 광고 배너를 추가했어요 📣');
+    }
+    closeModal();
+    await refreshData();
+  } catch(err) {
+    if(errEl){ errEl.textContent = err.message || '광고를 저장하지 못했어요'; errEl.hidden = false; }
+    toast(err.message || '광고를 저장하지 못했어요');
+  }
+}
+
+/* ==================== navigation ==================== */
+function setTab(tab){
+  if(['feed', 'top', 'info', 'ads'].indexOf(tab) === -1) tab = 'feed';
+  state.tab = tab;
+  sessionStorage.setItem('pettown_tab', tab);
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ==================== 관리자 모드 ==================== */
+function openAdmin(){
+  if(state.admin){ setTab('ads'); return; }
+  openAdminGate();
+}
+
+function openAdminGate(){
+  const enabled = !state.data || state.data.admin_enabled !== false;
+  openModal(
+    '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="관리자 모드">' +
+      '<div class="sheet-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">🛠 관리자 모드</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+      (enabled
+        ? '<p class="hint">서버에 설정한 관리자 암호(ADMIN_TOKEN)를 입력해 주세요.</p>'
+        : '<p class="hint">이 서버에는 ADMIN_TOKEN 이 없어 관리자 기능이 잠겨 있어요. 서버 환경 변수에 ADMIN_TOKEN 을 넣고 다시 시작하면 열립니다.</p>') +
+      '<form id="adminGateForm" autocomplete="off">' +
+        '<div class="field"><span>관리자 암호</span><input id="adminTokenInput" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN"></div>' +
+        '<p class="form-error" id="adminGateError" hidden></p>' +
+        '<button type="submit" class="primary-btn">관리자 모드 열기</button>' +
+      '</form>' +
+      '<button type="button" class="ghost-btn" data-action="close-modal" style="margin-top:8px">닫기</button>' +
+    '</div></div>'
+  );
+}
+
+async function submitAdminGate(form){
+  const input = document.getElementById('adminTokenInput');
+  const errEl = document.getElementById('adminGateError');
+  const token = (input && input.value || '').trim();
+  if(!token){
+    if(errEl){ errEl.textContent = '관리자 암호를 입력해 주세요'; errEl.hidden = false; }
+    return;
+  }
+  const btn = form.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  try {
+    const res = await apiFetch('api/admin/check', { headers: { 'X-Admin-Token': token } });
+    const data = await readJson(res);
+    if(!res.ok) throw new Error(data.error || ('암호를 확인하지 못했어요 (' + res.status + ')'));
+    try { sessionStorage.setItem('pettown_admin_token', token); } catch(e) {}
+    state.admin = true;
+    state.adminStats = data.stats || null;
+    try { sessionStorage.setItem('pettown_admin', '1'); } catch(e) {}
+    closeModal();
+    setTab('ads');
+    toast('관리자 모드로 이동했어요 🛠');
+  } catch(err) {
+    if(errEl){ errEl.textContent = err.message || '암호가 맞지 않아요'; errEl.hidden = false; }
+    if(btn) btn.disabled = false;
+  }
+}
+
+function exitAdmin(){
+  state.admin = false;
+  state.adminStats = null;
+  try { sessionStorage.setItem('pettown_admin', '0'); sessionStorage.removeItem('pettown_admin_token'); } catch(e) {}
+  render();
+  toast('관리자 모드를 나왔어요');
+}
+
+async function openAdminList(kind){
+  const path = kind === 'reports' ? 'api/reports' : 'api/inquiries';
+  let body = '';
+  try {
+    const res = await apiFetch(path, { headers: adminHeaders() });
+    const data = await readJson(res);
+    if(!res.ok) throw new Error(data.error || '목록을 불러오지 못했어요');
+    if(kind === 'reports'){
+      const list = data.reports || [];
+      body = list.length === 0 ? '<p class="hint">신고가 없어요.</p>' : list.map(function(r){
+        return '<div class="admin-ad-row"><div class="admin-ad-main"><b>' + esc(r.pet_name || r.title || r.post_id) + '</b>' +
+          '<span>' + esc(r.reason || '신고') + ' · ' + esc(r.author || '') + ' · ' + esc(timeAgo(r.created_at)) + '</span>' +
+          '<span>' + esc(r.region || '') + '</span></div>' +
+          '<div class="admin-ad-actions"><button type="button" class="mini-btn danger" data-action="admin-del-post" data-id="' + esc(r.post_id) + '">글 삭제</button></div></div>';
+      }).join('');
+    } else {
+      const list = data.inquiries || [];
+      body = list.length === 0 ? '<p class="hint">문의가 없어요.</p>' : list.map(function(q){
+        return '<div class="admin-ad-row"><div class="admin-ad-main"><b>' + esc(q.shop_name) + '</b>' +
+          '<span>' + esc(q.category) + ' · ' + esc(q.region || '-') + ' · ' + esc(timeAgo(q.created_at)) + '</span>' +
+          '<span>' + esc(q.contact) + '</span>' +
+          (q.message ? '<span>' + esc(q.message) + '</span>' : '') + '</div></div>';
+      }).join('');
+    }
+  } catch(err) {
+    body = '<p class="form-error">' + esc(err.message || '목록을 불러오지 못했어요') + '</p>';
+  }
+  openModal(
+    '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + (kind === 'reports' ? '신고 목록' : '광고 문의') + '">' +
+      '<div class="sheet-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">' + (kind === 'reports' ? '🚩 신고 목록' : '🏪 광고 문의') + '</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+      body +
+      '<button type="button" class="ghost-btn" data-action="close-modal" style="margin-top:10px">닫기</button>' +
+    '</div></div>'
+  );
+}
+
+/* ==================== 신고 / 차단 / 내 글 삭제 ==================== */
+function openPostMenu(postId){
+  const post = ((state.data && state.data.posts) || []).find(function(p){ return p.id === postId; });
+  if(!post) return;
+  openModal(
+    '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="게시물 메뉴">' +
+      '<div class="sheet-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">게시물 메뉴</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+      '<p class="hint">' + esc(post.pet_name || post.title || '이 게시물') + ' · ' + esc(post.author || '') + '</p>' +
+      '<button type="button" class="choice-btn" data-action="report-post" data-id="' + esc(post.id) + '">' +
+        '<span class="choice-ico">🚩</span><span class="choice-body"><b>부적절한 게시물 신고</b><span>운영자가 확인해 숨기거나 삭제해요</span></span></button>' +
+      '<button type="button" class="choice-btn" data-action="block-author" data-author="' + esc(post.author || '') + '">' +
+        '<span class="choice-ico">🙈</span><span class="choice-body"><b>이 작성자 글 숨기기</b><span>이 기기에서 이 작성자의 글과 댓글이 안 보여요</span></span></button>' +
+      (post.can_delete
+        ? '<button type="button" class="choice-btn" data-action="delete-post" data-id="' + esc(post.id) + '"><span class="choice-ico">🗑️</span><span class="choice-body"><b>내 글 삭제</b><span>이 기기에서 올린 글이에요</span></span></button>'
+        : '') +
+      '<button type="button" class="ghost-btn" data-action="close-modal" style="margin-top:8px">닫기</button>' +
+    '</div></div>'
+  );
+}
+
+async function reportPost(postId){
+  try {
+    await postJSON('api/posts/' + encodeURIComponent(postId) + '/report', { reason: '부적절한 내용' });
+    closeModal();
+    toast('신고를 접수했어요. 운영자가 확인할게요 🚩');
+  } catch(err) {
+    toast(err.message || '신고를 접수하지 못했어요');
+  }
+}
+
+function blockAuthorAndClose(author){
+  if(!author){ toast('작성자 정보가 없어 숨길 수 없어요'); return; }
+  blockAuthor(author);
+  closeModal();
+  render();
+  toast('이 작성자의 글을 숨겼어요. 설정에서 되돌릴 수 있어요');
+}
+
+async function deletePost(postId){
+  try {
+    const res = await apiFetch('api/posts/' + encodeURIComponent(postId), { method: 'DELETE', headers: adminHeaders() });
+    const data = await readJson(res);
+    if(!res.ok) throw new Error(data.error || '글을 삭제하지 못했어요');
+    closeModal();
+    toast('글을 삭제했어요');
+    await refreshData();
+    refreshMine();
+  } catch(err) {
+    toast(err.message || '글을 삭제하지 못했어요');
+  }
+}
+
+/* ==================== 내 정보 / 설정 ==================== */
+function openSettings(){
+  const blocked = Array.from(blockedSet);
+  openModal(
+    '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="내 정보와 설정">' +
+      '<div class="sheet-handle"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">👤 내 정보와 설정</h2><button type="button" class="sheet-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+      '<form id="settingsForm" autocomplete="off">' +
+        '<div class="field"><span>닉네임</span><input id="setNickname" maxlength="20" value="' + esc(nickname()) + '" placeholder="예: 초코맘"></div>' +
+        '<div class="field"><span>서버 주소 (API)</span><input id="setApiBase" inputmode="url" autocapitalize="off" value="' + esc(apiBase) + '" placeholder="https://내서버주소"></div>' +
+        '<p class="hint">비워 두면 이 화면과 같은 서버를 씁니다. 설치한 앱(APK)에서는 배포한 서버 주소를 넣어 주세요.</p>' +
+        '<p class="hint">내 기기 ID: ' + esc(deviceId()) + '</p>' +
+        (blocked.length ? '<p class="hint">숨긴 작성자 ' + blocked.length + '명 · <button type="button" class="link-btn" data-action="unblock-all">전부 다시 보기</button></p>' : '') +
+        '<button type="submit" class="primary-btn">저장</button>' +
+      '</form>' +
+      '<div class="settings-links">' +
+        '<a href="' + esc(assetUrl('privacy-policy.html')) + '" target="_blank" rel="noopener">개인정보처리방침</a>' +
+        '<a href="' + esc(assetUrl('terms.html')) + '" target="_blank" rel="noopener">이용약관</a>' +
+        '<span>버전 ' + esc(CONFIG.appVersion || '1.0.0') + '</span>' +
+      '</div>' +
+      '<button type="button" class="ghost-btn" data-action="close-modal" style="margin-top:8px">닫기</button>' +
+    '</div></div>'
+  );
+}
+
+async function submitSettings(){
+  const nickEl = document.getElementById('setNickname');
+  const apiEl = document.getElementById('setApiBase');
+  const nick = ((nickEl && nickEl.value) || '').trim().slice(0, 20);
+  const base = ((apiEl && apiEl.value) || '').trim();
+  writeStore(STORE.nick, nick || null);
+  setApiBase(base);
+  closeModal();
+  toast('설정을 저장했어요');
+  try { await postJSON('api/profile', { nickname: nick }); } catch(e) {}
+  const ok = await refreshData();
+  if(ok) refreshMine();
+}
+
+async function submitInquiry(form){
+  const fd = new FormData(form);
+  const errEl = document.getElementById('inquiryError');
+  const shop = String(fd.get('shop_name') || '').trim();
+  const contact = String(fd.get('contact') || '').trim();
+  if(!shop || !contact){
+    if(errEl){ errEl.textContent = '가게 이름과 연락처를 입력해 주세요'; errEl.hidden = false; }
+    return;
+  }
+  const btn = form.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  try {
+    await postJSON('api/inquiries', {
+      shop_name: shop,
+      category: String(fd.get('category') || '기타'),
+      region: state.region,
+      contact: contact,
+      message: String(fd.get('message') || '')
+    });
+    form.innerHTML = '<p class="hint" style="font-size:14px">문의가 접수됐어요! 남겨 주신 연락처로 운영자가 연락드릴게요 🐾</p>';
+    toast('광고 문의를 보냈어요');
+  } catch(err) {
+    if(errEl){ errEl.textContent = err.message || '문의를 보내지 못했어요'; errEl.hidden = false; }
+    if(btn) btn.disabled = false;
+  }
+}
+
+/* ==================== events ==================== */
+document.addEventListener('click', function(e){
+  const tabEl = e.target.closest('[data-tab]');
+  if(tabEl){ setTab(tabEl.dataset.tab); return; }
+
+  const petF = e.target.closest('[data-pet-filter]');
+  if(petF){ state.petFilter = petF.dataset.petFilter; render(); return; }
+
+  const infoF = e.target.closest('[data-info-filter]');
+  if(infoF){ state.infoFilter = infoF.dataset.infoFilter; render(); return; }
+
+  const likeEl = e.target.closest('[data-like]');
+  if(likeEl){ e.preventDefault(); doLike(likeEl.dataset.like); return; }
+
+  const el = e.target.closest('[data-action]');
+  if(el){
+    const action = el.dataset.action;
+    switch(action){
+      case 'close-modal': closeModal(); break;
+      case 'open-region': openRegionModal(); break;
+      case 'pick-region': pickRegion(el.dataset.region); break;
+      case 'open-compose-chooser': openModal(chooserModalHtml()); break;
+      case 'open-compose': openComposeModal(); break;
+      case 'open-info': openInfoModal(); break;
+      case 'pick-image': { const f = document.getElementById('fileImage'); if(f) f.click(); break; }
+      case 'pick-video': { const f = document.getElementById('fileVideo'); if(f) f.click(); break; }
+      case 'clear-media': clearMedia(); break;
+      case 'pick-pettype': setPetType(el.dataset.type); break;
+      case 'pick-info-cat': setInfoCat(el.dataset.cat); break;
+      case 'pick-ad-color': setAdColor(el.dataset.color); break;
+      case 'toggle-comments': toggleComments(el.dataset.id); break;
+      case 'play-video': playVideo(el.dataset.id); break;
+      case 'ad-click': adClick(el.dataset.id); break;
+      case 'open-inquiry': openInquiry(); break;
+      case 'close-inquiry': closeInquiry(); break;
+      case 'open-admin': openAdmin(); break;
+      case 'exit-admin': exitAdmin(); break;
+      case 'admin-list': openAdminList(el.dataset.kind); break;
+      case 'admin-del-post': deletePost(el.dataset.id); break;
+      case 'open-settings': openSettings(); break;
+      case 'retry-load': refreshData().then(function(ok){ if(ok) refreshMine(); }); break;
+      case 'post-menu': openPostMenu(el.dataset.id); break;
+      case 'report-post': reportPost(el.dataset.id); break;
+      case 'block-author': blockAuthorAndClose(el.dataset.author); break;
+      case 'delete-post': deletePost(el.dataset.id); break;
+      case 'unblock-all': unblockAll(); closeModal(); render(); toast('숨긴 작성자를 모두 해제했어요'); break;
+      case 'open-ad-form': openAdFormModal(el.dataset.id || null); break;
+      case 'del-ad': deleteAd(el.dataset.id); break;
+      case 'del-comment': deleteComment(el.dataset.id); break;
+    }
+    return;
+  }
+
+  if(e.target && e.target.classList && e.target.classList.contains('sheet-backdrop') && e.target.closest('#modal-root')){
+    closeModal();
+    return;
+  }
+  if(e.target && e.target.id === 'inquiryModal'){
+    closeInquiry();
+  }
+});
+
+document.addEventListener('submit', function(e){
+  const form = e.target;
+  if(form.matches('[data-comment-form]')){ e.preventDefault(); submitComment(form); return; }
+  if(form.id === 'composeForm'){ e.preventDefault(); submitCompose(); return; }
+  if(form.id === 'infoForm'){ e.preventDefault(); submitInfo(); return; }
+  if(form.id === 'adForm'){ e.preventDefault(); submitAdForm(); return; }
+  if(form.id === 'addRegionForm'){ e.preventDefault(); submitAddRegion(form); return; }
+  if(form.id === 'adminGateForm'){ e.preventDefault(); submitAdminGate(form); return; }
+  if(form.id === 'settingsForm'){ e.preventDefault(); submitSettings(); return; }
+  if(form.id === 'inquiryForm'){ e.preventDefault(); submitInquiry(form); return; }
+});
+
+document.addEventListener('input', function(e){
+  const t = e.target;
+  if(!t) return;
+  if(t.id === 'regionSearch'){
+    state.regionQuery = t.value || '';
+    renderRegionList();
+  } else if(t.dataset && t.dataset.sim){
+    const v = Math.max(0, Number(t.value) || 0);
+    state.sim[t.dataset.sim] = v;
+    updateSimOutputs();
+  }
+});
+
+document.addEventListener('change', async function(e){
+  const t = e.target;
+  if(!t) return;
+  if(t.id === 'fileImage'){
+    const f = t.files && t.files[0];
+    t.value = '';
+    if(f) handleImagePick(f);
+    return;
+  }
+  if(t.id === 'fileVideo'){
+    const f = t.files && t.files[0];
+    t.value = '';
+    if(f) handleVideoPick(f);
+    return;
+  }
+  if(t.id === 'adminToggle'){
+    if(t.checked){ t.checked = false; openAdminGate(); }
+    else exitAdmin();
+    return;
+  }
+  if(t.dataset && t.dataset.adActive){
+    const id = t.dataset.adActive;
+    try {
+      const res = await postJSON('api/ads/' + encodeURIComponent(id), { active: !!t.checked }, 'PATCH', adminHeaders());
+      const ad = state.data.ads.find(function(a){ return a.id === id; });
+      if(ad) ad.active = res.ad.active;
+      toast(res.ad.active ? '광고를 노출했어요' : '광고를 숨겼어요');
+      render();
+    } catch(err) {
+      toast(err.message || '변경하지 못했어요');
+      render();
+    }
+    return;
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    const inq = document.getElementById('inquiryModal');
+    if(inq && !inq.hidden) closeInquiry();
+    else closeModal();
+  }
+});
+
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden){
+    refreshData().then(refreshMine);
+  }
+});
+
+/* ==================== boot ==================== */
+async function boot(){
+  const mail = document.getElementById('inquiryMail');
+  if(mail){
+    const email = CONFIG.contactEmail || '';
+    if(email){
+      mail.href = 'mailto:' + email + '?subject=' + encodeURIComponent('[우리동네 댕냥자랑] 광고 문의');
+    } else {
+      mail.hidden = true;
+    }
+  }
+  if(state.data){
+    if(!state.data.regions.some(function(r){ return r.full === state.region; })){
+      const def = state.data.regions.find(function(r){ return r.full === (state.data.default_region || DEFAULT_REGION); });
+      state.region = def ? def.full : (state.data.regions[0] ? state.data.regions[0].full : state.region);
+    }
+  } else {
+    await refreshData();
+  }
+  if(['feed', 'top', 'info', 'ads'].indexOf(state.tab) === -1) state.tab = 'feed';
+  render();
+  refreshMine();
+  // 설치형 앱에서 서버 주소가 아직 없으면 바로 설정을 열어 안내합니다.
+  if(!state.data && isCapacitor() && !apiBase) openSettings();
+}
+
+boot();
+})();
+</script>
+</body>
+</html>
