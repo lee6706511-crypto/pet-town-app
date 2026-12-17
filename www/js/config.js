@@ -13,7 +13,7 @@
  * 기본값으로 들어갑니다. 사용자가 나중에 바꾸면 그 기기 설정이 우선합니다.
  */
 window.PET_TOWN_CONFIG = {
-  apiBase: "",
+  apiBase: "https://pet-town-server.onrender.com",
   contactEmail: "lee6706@naver.com",
   appVersion: "1.0.0"
 };
