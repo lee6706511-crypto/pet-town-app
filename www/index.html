@@ -625,7 +625,8 @@ function nickname(){ return readStore(STORE.nick, ''); }
 function apiHeaders(extra){
   const h = Object.assign({ 'X-User': deviceId() }, extra || {});
   const nick = nickname();
-  if(nick) h['X-Nickname'] = nick;
+  // fetch 헤더에는 한글을 그대로 넣을 수 없어(ISO-8859-1 제한) 퍼센트 인코딩으로 보냅니다.
+  if(nick) h['X-Nickname'] = encodeURIComponent(nick);
   return h;
 }
 function adminToken(){ try { return sessionStorage.getItem('pettown_admin_token') || ''; } catch(e) { return ''; } }
@@ -669,6 +670,9 @@ function esc(s){
 function won(n){ return Number(n || 0).toLocaleString('ko-KR') + '원'; }
 function petOf(t){ return PET[t] || PET.etc; }
 function petEmoji(t){ return petOf(t).emoji; }
+function petMeta(p){
+  return [p && p.pet_breed, p && p.pet_age].filter(function(s){ return s; }).join(' · ');
+}
 function lastDong(region){ const p = String(region||'').split(' '); return p[p.length-1] || region; }
 function shortRegion(region){ const p = String(region||'').split(' '); return p.slice(-2).join(' '); }
 function monthLabel(month){
@@ -1003,7 +1007,7 @@ function postCard(post){
     '<div class="post-head">' +
       '<div class="avatar" style="background:' + pt.tint + '">' + thumbHtml(post) + '</div>' +
       '<div class="who">' +
-        '<div class="who-name">' + esc(post.pet_name) + ' <span class="breed">' + esc(post.pet_breed) + ' · ' + esc(post.pet_age) + '</span></div>' +
+        '<div class="who-name">' + esc(post.pet_name) + (petMeta(post) ? ' <span class="breed">' + esc(petMeta(post)) + '</span>' : '') + '</div>' +
         '<div class="who-meta">📍 ' + esc(shortRegion(post.region)) + ' · ' + esc(timeAgo(post.created_at)) + '</div>' +
       '</div>' +
       '<span class="pet-badge">' + pt.emoji + ' ' + esc(pt.label) + '</span>' +
@@ -1014,7 +1018,7 @@ function postCard(post){
       '<button type="button" class="act-btn" data-action="toggle-comments" data-id="' + esc(post.id) + '" aria-label="댓글">' + bubbleSvg() + '<span>' + post.comment_count + '</span></button>' +
       '<button type="button" class="act-btn more-btn" data-action="post-menu" data-id="' + esc(post.id) + '" aria-label="더보기">⋯</button>' +
     '</div>' +
-    '<p class="caption"><b>' + esc(post.pet_name) + '</b>' + esc(post.caption) + '</p>' +
+    '<p class="caption"><b>' + esc(post.pet_name) + '</b> ' + esc(post.caption) + '</p>' +
     commentsBlock(post) +
   '</article>';
 }
@@ -1082,7 +1086,7 @@ function podiumItem(p, rank){
     '<div class="podium-avatar">' + thumbHtml(p) + '</div>' +
     '<div class="podium-rank">' + rank + '위</div>' +
     '<div class="podium-name">' + esc(p.pet_name) + '</div>' +
-    '<div class="podium-sub">' + esc(p.pet_breed) + ' · ' + esc(p.pet_age) + '</div>' +
+    '<div class="podium-sub">' + esc(petMeta(p)) + '</div>' +
     '<button type="button" class="podium-likes' + (liked ? ' liked' : '') + '" data-like="' + esc(p.id) + '" aria-pressed="' + liked + '" aria-label="좋아요">' +
       heartSvg(liked) + '<span data-like-count="' + esc(p.id) + '">' + p.likes + '</span></button>' +
   '</div>';
@@ -1094,7 +1098,7 @@ function rankRow(p, rank){
     '<span class="rank-num">' + rank + '</span>' +
     '<span class="rank-thumb">' + thumbHtml(p) + '</span>' +
     '<div class="rank-info"><div class="rank-name">' + esc(p.pet_name) + '</div>' +
-      '<div class="rank-sub">' + esc(p.pet_breed) + ' · ' + esc(p.pet_age) + ' · ' + esc(p.author) + '</div></div>' +
+      '<div class="rank-sub">' + esc([petMeta(p), p.author].filter(Boolean).join(' · ')) + '</div></div>' +
     '<button type="button" class="rank-likes' + (liked ? ' liked' : '') + '" data-like="' + esc(p.id) + '" aria-pressed="' + liked + '" aria-label="좋아요">' +
       heartSvg(liked) + '<span data-like-count="' + esc(p.id) + '">' + p.likes + '</span></button>' +
   '</div>';
@@ -1601,10 +1605,10 @@ function composeModalHtml(){
       '<div class="field"><span>반려동물 종류</span><div class="chips wrap" id="petTypeChips">' + types + '</div></div>' +
       '<div class="field-row3">' +
         '<div class="field"><span>이름 *</span><input id="cName" maxlength="20" placeholder="초코"></div>' +
-        '<div class="field"><span>품종 *</span><input id="cBreed" maxlength="30" placeholder="말티즈"></div>' +
-        '<div class="field"><span>나이 *</span><input id="cAge" maxlength="10" placeholder="3살"></div>' +
+        '<div class="field"><span>품종 (선택)</span><input id="cBreed" maxlength="30" placeholder="말티즈"></div>' +
+        '<div class="field"><span>나이 (선택)</span><input id="cAge" maxlength="10" placeholder="3살"></div>' +
       '</div>' +
-      '<div class="field"><span>한 줄 자랑 *</span><textarea id="cCaption" maxlength="1000" placeholder="오늘의 귀여운 순간을 자랑해 주세요! 🐾"></textarea></div>' +
+      '<div class="field"><span>한 줄 자랑 (선택)</span><textarea id="cCaption" maxlength="1000" placeholder="오늘의 귀여운 순간을 자랑해 주세요! 🐾"></textarea></div>' +
       '<div class="field"><span>보호자 닉네임 (선택)</span><input id="cAuthor" maxlength="20" placeholder="예: 초코맘"></div>' +
       '<p class="form-error" id="composeError" hidden></p>' +
       '<div class="upload-progress" id="composeProgress" hidden><div class="bar"><i></i></div><span class="progress-text"></span></div>' +
@@ -1811,6 +1815,9 @@ function probeVideo(file){
       }
     };
     setTimeout(function(){ if(!finished) fail(); }, 8000);
+    // 영상 파일을 실제로 불러와야 metadata·seeked 이벤트가 옵니다.
+    v.src = url;
+    v.load();
   });
 }
 
@@ -1894,9 +1901,7 @@ async function submitCompose(){
   const caption = ((document.getElementById('cCaption') || {}).value || '').trim();
   const author = ((document.getElementById('cAuthor') || {}).value || '').trim();
   if(!name) return showErr('반려동물 이름을 입력해주세요 🐾');
-  if(!breed) return showErr('품종을 입력해주세요 (예: 말티즈)');
-  if(!age) return showErr('나이를 입력해주세요 (예: 3살)');
-  if(!caption) return showErr('한 줄 자랑을 적어주세요 ✏️');
+  if(!caption && !composeDraft.blob) return showErr('사진이나 한 줄 자랑 중 하나는 꼭 넣어주세요 ✏️');
   if(errEl) errEl.hidden = true;
 
   const submitBtn = document.getElementById('composeSubmit');
@@ -1940,6 +1945,11 @@ async function submitCompose(){
       cover_id: cover ? cover.id : ''
     };
     await postJSON('api/posts', payload);
+    if(author){
+      // 다음 글·댓글에도 같은 닉네임이 쓰이도록 이 기기에 기억해 둡니다.
+      writeStore(STORE.nick, author);
+      try { await postJSON('api/profile', { nickname: author }); } catch(e) {}
+    }
     closeModal();
     clearMedia(true);
     toast('자랑 글이 올라갔어요! 🐾');

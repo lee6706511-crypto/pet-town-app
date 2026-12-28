@@ -56,8 +56,10 @@ import os
 import re
 import shutil
 import sqlite3
+import time
 import uuid
 from datetime import datetime, timedelta, timezone
+from urllib.parse import unquote
 
 from flask import Flask, Response, jsonify, request, send_from_directory
 
@@ -231,7 +233,15 @@ def current_user():
 
 
 def header_nickname():
-    return " ".join(str(request.headers.get("X-Nickname") or "").split())[:20]
+    # 브라우저 fetch 헤더에는 한글을 그대로 넣을 수 없어(ISO-8859-1 제한) 앱은
+    # X-Nickname 을 encodeURIComponent 로 보냅니다. 퍼센트 인코딩을 풀어 읽습니다.
+    raw = str(request.headers.get("X-Nickname") or "")
+    if "%" in raw:
+        try:
+            raw = unquote(raw)
+        except Exception:
+            pass
+    return " ".join(raw.split())[:20]
 
 
 def stored_nickname(conn, uid):
@@ -447,6 +457,9 @@ SEED_REGIONS = [
 
 # feed posts: (id, region, pet_type, name, breed, age, caption, image_path, base_likes, author, hours_ago, days_ago, comments[(author, text, minutes_after)])
 SEED_FEED = [
+    ("seed-mungi", "경기도 시흥시 능곡동", "cat", "뭉이", "스코티시폴드", "",
+     "빨간 캔을 신기한 듯 한참 들여다보는 뭉이 🥤 접힌 귀가 매력 포인트! 시흥시 능곡동 뭉이의 오늘 🐱",
+     "img/mungi.jpg", 0, "뭉이네", 1, 0, []),
     ("seed-01", "경기도 시흥시 능곡동", "dog", "초코", "말티즈", "3살",
      "능곡천변 산책길에 벚꽃이 활짝 폈어요🌸 초코가 꽃보다 예뻐서 한 컷! 오늘 오후 3시쯤 같이 산책해요~",
      "img/pet1.jpg", 87, "초코맘", 2, 0,
@@ -600,25 +613,35 @@ def seed(conn):
 
 
 def init_db():
-    conn = get_db()
-    try:
-        conn.executescript(SCHEMA)
-        row = conn.execute("SELECT v FROM meta WHERE k='seeded'").fetchone()
-        if not row:
-            if SEED_DEMO:
-                seed(conn)
-            else:
-                # 예시 게시물 없이 동네 목록만 준비
-                created = now_iso()
-                for sido, sigungu, dong in SEED_REGIONS:
-                    conn.execute(
-                        "INSERT OR IGNORE INTO regions(sido, sigungu, dong, created_at) VALUES(?,?,?,?)",
-                        (sido, sigungu, dong, created),
-                    )
-            conn.execute("INSERT OR REPLACE INTO meta(k, v) VALUES('seeded', '1')")
+    # gunicorn 워커가 여러 개라 첫 요청이 동시에 들어오면 시드가 두 번 실행될 수 있어
+    # BEGIN IMMEDIATE 로 잠그고 seeded 표시를 안에서 다시 확인합니다.
+    for attempt in range(3):
+        conn = get_db()
+        try:
+            conn.executescript(SCHEMA)
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT v FROM meta WHERE k='seeded'").fetchone()
+            if not row:
+                if SEED_DEMO:
+                    seed(conn)
+                else:
+                    # 예시 게시물 없이 동네 목록만 준비
+                    created = now_iso()
+                    for sido, sigungu, dong in SEED_REGIONS:
+                        conn.execute(
+                            "INSERT OR IGNORE INTO regions(sido, sigungu, dong, created_at) VALUES(?,?,?,?)",
+                            (sido, sigungu, dong, created),
+                        )
+                conn.execute("INSERT OR REPLACE INTO meta(k, v) VALUES('seeded', '1')")
             conn.commit()
-    finally:
-        conn.close()
+            return
+        except sqlite3.OperationalError:
+            conn.rollback()
+            if attempt == 2:
+                raise
+            time.sleep(0.4)
+        finally:
+            conn.close()
 
 
 def post_response(conn, post_id):
@@ -671,7 +694,7 @@ def api_health():
     conn = get_db()
     try:
         posts = conn.execute("SELECT COUNT(*) FROM posts").fetchone()[0]
-        return jsonify(ok=True, posts=posts, time=now_iso(), version="1.0.0")
+        return jsonify(ok=True, posts=posts, time=now_iso(), version="1.1.0")
     finally:
         conn.close()
 
@@ -779,7 +802,7 @@ def api_add_comment(post_id):
         return jsonify(error="댓글 내용을 입력해주세요"), 400
     conn = get_db()
     try:
-        author = str(data.get("author") or "").strip()[:20] or display_nickname(conn, user, "나")
+        author = str(data.get("author") or "").strip()[:20] or display_nickname(conn, user, "동네주민")
         post = conn.execute("SELECT id FROM posts WHERE id=?", (post_id,)).fetchone()
         if not post:
             return jsonify(error="게시물을 찾을 수 없어요"), 404
@@ -1378,6 +1401,11 @@ def serve_static(filename):
     if "." not in os.path.basename(filename):
         return send_from_directory(WEB_DIR, "index.html")
     return jsonify(error="not found"), 404
+
+
+@app.errorhandler(413)
+def request_too_large(e):
+    return jsonify(error="업로드 조각이 너무 커요"), 413
 
 
 if __name__ == "__main__":

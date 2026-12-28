@@ -15,5 +15,5 @@
 window.PET_TOWN_CONFIG = {
   apiBase: "https://pet-town-server.onrender.com",
   contactEmail: "lee6706@naver.com",
-  appVersion: "1.0.0"
+  appVersion: "1.1.0"
 };
