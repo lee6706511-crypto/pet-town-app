@@ -53,6 +53,10 @@ ADMIN_TOKEN=내가정한암호 python app.py
 | `ADMIN_TOKEN` | 없음 | 관리자 암호. 비우면 광고·신고·문의 관리 API 가 모두 잠김 |
 | `CORS_ORIGINS` | `*` | 허용 오리진(쉼표 구분). Capacitor 앱은 `*` 로 두면 됩니다 |
 | `SEED_DEMO` | `1` | 첫 실행 때 예시 게시물 22개·광고 6개를 채울지. `0` 이면 동네 목록만 있는 빈 앱 |
+| `DATABASE_URL` | 없음 | PostgreSQL 연결 문자열. 설정하면 SQLite 대신 PostgreSQL 에 저장(미설정 시 기존 SQLite 그대로). Supabase 는 IPv4 호환 **Session pooler** URI 를 쓰면 됩니다 |
+| `SUPABASE_URL` | 없음 | Supabase 프로젝트 URL. `SUPABASE_SERVICE_ROLE_KEY` 와 같이 설정하면 업로드 사진·영상을 Supabase Storage 에 영구 보관 |
+| `SUPABASE_SERVICE_ROLE_KEY` | 없음 | Supabase secret(service_role) 키. **호스팅 환경변수에만** 넣고 저장소·채팅에 남기지 마세요 |
+| `SUPABASE_BUCKET` | `pet-media` | 사진·영상 보관 버킷 이름(public, 파일당 최대 50MB) |
 
 ### 운영용 실행 (gunicorn)
 
@@ -61,7 +65,7 @@ cd server
 gunicorn -w 2 -b 0.0.0.0:$PORT "app:app" --timeout 120
 ```
 
-> SQLite 를 쓰므로 **워커는 1~2개**를 권장합니다. 사진·영상은 `DATA_DIR` 안에 쌓이니 호스팅 서비스의 **영구 디스크(Volume)** 를 꼭 붙여 주세요.
+> 무료 호스팅(Render Free)처럼 영구 디스크가 없는 곳에서는 `DATABASE_URL`(PostgreSQL) + `SUPABASE_URL`·`SUPABASE_SERVICE_ROLE_KEY`(Storage)를 설정해 주세요. 그러면 재배포·재시작 후에도 글·사진·영상이 그대로 남습니다. 셋 다 비어 있으면 기존처럼 `DATA_DIR` 안의 SQLite 파일과 로컬 파일을 씁니다.
 
 ---
 

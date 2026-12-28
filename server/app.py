@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""우리동네 댕냥자랑 — 독립 실행 백엔드 (Flask + SQLite).
+"""우리동네 댕냥자랑 — 독립 실행 백엔드 (Flask + PostgreSQL/SQLite + Supabase Storage).
 
 피클(Pickle) 내부 환경에 의존하지 않고 단독으로 실행되는 서버입니다. 같은 폴더의
 `../www` 정적 파일(웹 프론트엔드)을 함께 서빙하므로, 이 파일 하나만 띄우면
@@ -18,6 +18,12 @@
   WEB_DIR       정적 파일 폴더 (기본 ../www)
   ADMIN_TOKEN   관리자 모드 암호. 비어 있으면 광고/신고/문의 관리 API 가 모두 잠깁니다.
   CORS_ORIGINS  허용 오리진(쉼표 구분, 기본 *)
+  DATABASE_URL  PostgreSQL 연결 문자열(postgresql://...). 설정 시 PostgreSQL 사용,
+                미설정 시 기존 로컬 SQLite(pettown.db)로 동작합니다.
+  SUPABASE_URL  Supabase 프로젝트 URL (https://xxx.supabase.co).
+  SUPABASE_SERVICE_ROLE_KEY  Supabase secret(service_role) 키. SUPABASE_URL 과 함께
+                설정되면 업로드 파일을 Supabase Storage 버킷에 영구 보관합니다.
+  SUPABASE_BUCKET  Storage 버킷 이름 (기본 pet-media)
 
 Routes under /api/:
   GET  /api/health                     서버 상태
@@ -56,10 +62,13 @@ import os
 import re
 import shutil
 import sqlite3
+import threading
 import time
+import urllib.error
+import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 from flask import Flask, Response, jsonify, request, send_from_directory
 
@@ -78,6 +87,15 @@ PROJECT_DIR = os.path.dirname(BASE_DIR)
 WEB_DIR = os.environ.get("WEB_DIR") or os.path.join(PROJECT_DIR, "www")
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "").strip()
 CORS_ORIGINS = [o.strip() for o in os.environ.get("CORS_ORIGINS", "*").split(",") if o.strip()]
+# 영구 저장소: DATABASE_URL 이 설정되면 PostgreSQL, 아니면 기존 SQLite 를 그대로 씁니다.
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
+USE_POSTGRES = DATABASE_URL.startswith("postgresql://")
+# 파일 저장소: SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY 가 있으면 Supabase Storage 사용
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_SERVICE_ROLE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+SUPABASE_BUCKET = os.environ.get("SUPABASE_BUCKET", "pet-media").strip() or "pet-media"
 # 첫 실행 때 예시 동네·게시물·광고를 채울지 (운영 시작 시 0 으로 두면 빈 앱으로 시작)
 SEED_DEMO = os.environ.get("SEED_DEMO", "1").strip().lower() not in ("0", "false", "no", "off")
 
@@ -190,6 +208,114 @@ CREATE INDEX IF NOT EXISTS idx_posts_region ON posts(region, category, created_a
 CREATE INDEX IF NOT EXISTS idx_comments_post ON comments(post_id, created_at);
 """
 
+# PostgreSQL 용 스키마 (SQLite 의 AUTOINCREMENT → SERIAL)
+PG_SCHEMA = [
+    """CREATE TABLE IF NOT EXISTS meta (
+      k TEXT PRIMARY KEY,
+      v TEXT
+    )""",
+    """CREATE TABLE IF NOT EXISTS regions (
+      id SERIAL PRIMARY KEY,
+      sido TEXT NOT NULL,
+      sigungu TEXT NOT NULL,
+      dong TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      UNIQUE(sido, sigungu, dong)
+    )""",
+    """CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      nickname TEXT DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS posts (
+      id TEXT PRIMARY KEY,
+      user_id TEXT DEFAULT '',
+      region TEXT NOT NULL,
+      pet_type TEXT NOT NULL DEFAULT 'etc',
+      pet_name TEXT DEFAULT '',
+      pet_breed TEXT DEFAULT '',
+      pet_age TEXT DEFAULT '',
+      caption TEXT DEFAULT '',
+      title TEXT DEFAULT '',
+      category TEXT NOT NULL DEFAULT 'feed',
+      info_cat TEXT DEFAULT '',
+      topic TEXT DEFAULT '',
+      author TEXT DEFAULT '동네주민',
+      image_path TEXT DEFAULT '',
+      media_kind TEXT DEFAULT '',
+      media_id TEXT DEFAULT '',
+      cover_id TEXT DEFAULT '',
+      base_likes INTEGER DEFAULT 0,
+      created_at TEXT NOT NULL,
+      month_key TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS likes (
+      post_id TEXT NOT NULL,
+      user_id TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (post_id, user_id)
+    )""",
+    """CREATE TABLE IF NOT EXISTS comments (
+      id TEXT PRIMARY KEY,
+      post_id TEXT NOT NULL,
+      user_id TEXT DEFAULT '',
+      author TEXT DEFAULT '동네주민',
+      text TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS ads (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      category TEXT DEFAULT '동물병원',
+      region TEXT DEFAULT '전국',
+      headline TEXT DEFAULT '',
+      description TEXT DEFAULT '',
+      offer TEXT DEFAULT '',
+      phone TEXT DEFAULT '',
+      color TEXT DEFAULT 'coral',
+      price INTEGER DEFAULT 30000,
+      active INTEGER DEFAULT 1,
+      clicks INTEGER DEFAULT 0,
+      created_at TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS media (
+      id TEXT PRIMARY KEY,
+      mime TEXT DEFAULT 'application/octet-stream',
+      size INTEGER DEFAULT 0,
+      chunks INTEGER DEFAULT 1,
+      kind TEXT DEFAULT 'image',
+      created_at TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS uploads (
+      id TEXT PRIMARY KEY,
+      kind TEXT DEFAULT 'image',
+      mime TEXT DEFAULT 'application/octet-stream',
+      size INTEGER DEFAULT 0,
+      created_at TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS reports (
+      id TEXT PRIMARY KEY,
+      post_id TEXT NOT NULL,
+      user_id TEXT DEFAULT '',
+      reason TEXT DEFAULT '',
+      created_at TEXT NOT NULL,
+      UNIQUE(post_id, user_id)
+    )""",
+    """CREATE TABLE IF NOT EXISTS inquiries (
+      id TEXT PRIMARY KEY,
+      shop_name TEXT NOT NULL,
+      category TEXT DEFAULT '',
+      region TEXT DEFAULT '',
+      contact TEXT DEFAULT '',
+      message TEXT DEFAULT '',
+      created_at TEXT NOT NULL
+    )""",
+    "CREATE INDEX IF NOT EXISTS idx_posts_region ON posts(region, category, created_at)",
+    "CREATE INDEX IF NOT EXISTS idx_comments_post ON comments(post_id, created_at)",
+]
+PG_ADVISORY_KEY = 20261228
+
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -210,10 +336,171 @@ def data_dir():
     return d
 
 
+class PgRow(dict):
+    """sqlite3.Row 처럼 `row["col"]` 과 `row[0]` 을 둘 다 지원하는 행 객체."""
+
+    def __getitem__(self, key):
+        if isinstance(key, int):
+            return dict.__getitem__(self, list(self.keys())[key])
+        return dict.__getitem__(self, key)
+
+
+def _pg_row_factory(cursor):
+    names = [c.name for c in (cursor.description or [])]
+
+    def make_row(values):
+        return PgRow(zip(names, values))
+
+    return make_row
+
+
+class PgConnection:
+    """sqlite3.Connection 과 같은 인터페이스(execute → fetchone/fetchall, ? 자리표시자,
+    commit/rollback/close)로 PostgreSQL(psycopg 3)을 쓰게 해 주는 얇은 래퍼."""
+
+    def __init__(self, url):
+        import psycopg
+
+        self._pg = psycopg
+        # Supabase pooler(pgbouncer) 경유 시 준비된 문(extended protocol) 캐시를 끕니다.
+        self._conn = psycopg.connect(
+            url,
+            connect_timeout=20,
+            prepare_threshold=None,
+            row_factory=_pg_row_factory,
+        )
+
+    @staticmethod
+    def _adapt(sql):
+        q = sql.replace("?", "%s")
+        head = q.lstrip()[:40].upper()
+        if head.startswith("INSERT OR IGNORE INTO"):
+            q = q.replace("INSERT OR IGNORE INTO", "INSERT INTO", 1)
+            if "ON CONFLICT" not in q.upper():
+                q = q.rstrip().rstrip(";") + " ON CONFLICT DO NOTHING"
+        return q
+
+    def execute(self, sql, params=()):
+        try:
+            return self._conn.execute(self._adapt(sql), params or None)
+        except self._pg.Error:
+            try:
+                self._conn.rollback()
+            except Exception:
+                pass
+            raise
+
+    def executescript(self, script):
+        for stmt in [s.strip() for s in script.split(";") if s.strip()]:
+            self._conn.execute(stmt)
+        self._conn.commit()
+
+    def commit(self):
+        self._conn.commit()
+
+    def rollback(self):
+        self._conn.rollback()
+
+    def close(self):
+        self._conn.close()
+
+
 def get_db():
+    if USE_POSTGRES:
+        return PgConnection(DATABASE_URL)
     conn = sqlite3.connect(os.path.join(data_dir(), "pettown.db"), timeout=15)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+# ---------------------------------------------------------------------------
+# Supabase Storage (업로드된 사진·영상 영구 보관)
+# ---------------------------------------------------------------------------
+def storage_enabled():
+    return bool(SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY)
+
+
+def _storage_key(mid):
+    return f"media/{mid}"
+
+
+def _storage_request(method, path, data=None, headers=None, timeout=90):
+    url = f"{SUPABASE_URL}/storage/v1/{path}"
+    h = {
+        "apikey": SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_SERVICE_ROLE_KEY,
+    }
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.status, resp.read()
+
+
+def storage_upload(mid, data, mime):
+    """Supabase Storage 버킷에 파일을 올립니다. 실패 시 최대 2번 재시도."""
+    path = f"object/{quote(SUPABASE_BUCKET)}/{quote(_storage_key(mid), safe='/')}"
+    last_err = None
+    for attempt in range(3):
+        try:
+            _storage_request(
+                "POST",
+                path,
+                data=data,
+                headers={
+                    "Content-Type": mime or "application/octet-stream",
+                    "x-upsert": "true",
+                },
+            )
+            return True
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            time.sleep(0.6 * (attempt + 1))
+    print(f"[pet-town] storage upload failed for {mid}: {last_err}")
+    return False
+
+
+def storage_download(mid):
+    """Storage 에서 파일 전체를 내려받습니다. 없으면 None."""
+    path = f"object/{quote(SUPABASE_BUCKET)}/{quote(_storage_key(mid), safe='/')}"
+    try:
+        _, data = _storage_request("GET", path)
+        return data
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 404):
+            return None
+        print(f"[pet-town] storage download HTTP {e.code} for {mid}")
+        return None
+    except Exception as e:  # noqa: BLE001
+        print(f"[pet-town] storage download failed for {mid}: {e}")
+        return None
+
+
+def storage_delete(mid):
+    path = f"object/{quote(SUPABASE_BUCKET)}/{quote(_storage_key(mid), safe='/')}"
+    try:
+        _storage_request("DELETE", path)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"[pet-town] storage delete failed for {mid}: {e}")
+        return False
+
+
+def ensure_local_media(mid):
+    """로컬(data/media/<mid>)에 파일이 없으면 Supabase Storage 에서 받아 캐시합니다."""
+    path = os.path.join(data_dir(), "media", mid)
+    if os.path.isfile(path):
+        return path
+    if not storage_enabled():
+        return None
+    data = storage_download(mid)
+    if data is None:
+        return None
+    tmp = f"{path}.{uuid.uuid4().hex[:8]}.tmp"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+    return path
 
 
 # ---------------------------------------------------------------------------
@@ -337,7 +624,11 @@ def normalize_region(conn, full):
             (sido, sigungu, dong, now_iso()),
         )
         conn.commit()
-    except sqlite3.Error:
+    except Exception:  # sqlite3.Error / psycopg.Error
+        try:
+            conn.rollback()
+        except Exception:
+            pass
         return None
     return f"{sido} {sigungu} {dong}"
 
@@ -573,7 +864,7 @@ def seed(conn):
         t = _ago(hours=hours, days=days)
         ts = _iso(t)
         conn.execute(
-            """INSERT INTO posts(id, region, pet_type, pet_name, pet_breed, pet_age, caption, title,
+            """INSERT OR IGNORE INTO posts(id, region, pet_type, pet_name, pet_breed, pet_age, caption, title,
                category, info_cat, topic, author, image_path, media_kind, base_likes, created_at, month_key)
                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (pid, region, ptype, name, breed, age, caption, "", "feed", "", "", author,
@@ -582,7 +873,7 @@ def seed(conn):
         for n, (c_author, c_text, mins) in enumerate(comments):
             ct = _iso(t + timedelta(minutes=mins))
             conn.execute(
-                "INSERT INTO comments(id, post_id, user_id, author, text, created_at) VALUES(?,?,?,?,?,?)",
+                "INSERT OR IGNORE INTO comments(id, post_id, user_id, author, text, created_at) VALUES(?,?,?,?,?,?)",
                 (f"c-{pid}-{n+1}", pid, "", c_author, c_text, ct),
             )
 
@@ -590,7 +881,7 @@ def seed(conn):
         t = _ago(hours=hours, days=days)
         ts = _iso(t)
         conn.execute(
-            """INSERT INTO posts(id, region, pet_type, pet_name, pet_breed, pet_age, caption, title,
+            """INSERT OR IGNORE INTO posts(id, region, pet_type, pet_name, pet_breed, pet_age, caption, title,
                category, info_cat, topic, author, image_path, media_kind, base_likes, created_at, month_key)
                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (iid, "경기도 시흥시 능곡동", "etc", "", "", "", body, title,
@@ -599,20 +890,24 @@ def seed(conn):
         for n, (c_author, c_text, mins) in enumerate(comments):
             ct = _iso(t + timedelta(minutes=mins))
             conn.execute(
-                "INSERT INTO comments(id, post_id, user_id, author, text, created_at) VALUES(?,?,?,?,?,?)",
+                "INSERT OR IGNORE INTO comments(id, post_id, user_id, author, text, created_at) VALUES(?,?,?,?,?,?)",
                 (f"c-{iid}-{n+1}", iid, "", c_author, c_text, ct),
             )
 
     for n, (aid, name, cat, region, headline, desc, offer, phone, color, price) in enumerate(SEED_ADS):
         conn.execute(
-            """INSERT INTO ads(id, name, category, region, headline, description, offer, phone, color,
+            """INSERT OR IGNORE INTO ads(id, name, category, region, headline, description, offer, phone, color,
                price, active, clicks, created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (aid, name, cat, region, headline, desc, offer, phone, color, price, 1, 0,
              _iso(now - timedelta(minutes=60 - n))),
         )
 
 
-def init_db():
+_DB_READY = False
+_INIT_LOCK = threading.Lock()
+
+
+def _init_sqlite():
     # gunicorn 워커가 여러 개라 첫 요청이 동시에 들어오면 시드가 두 번 실행될 수 있어
     # BEGIN IMMEDIATE 로 잠그고 seeded 표시를 안에서 다시 확인합니다.
     for attempt in range(3):
@@ -642,6 +937,51 @@ def init_db():
             time.sleep(0.4)
         finally:
             conn.close()
+
+
+def _init_pg():
+    # 여러 워커가 동시에 첫 요청을 받아도 스키마·시드가 한 번만 돌도록
+    # 트랜잭션 잠금(pg_advisory_xact_lock) 안에서 확인합니다.
+    conn = get_db()
+    try:
+        conn.execute("SELECT pg_advisory_xact_lock(%d)" % PG_ADVISORY_KEY)
+        for stmt in PG_SCHEMA:
+            conn.execute(stmt)
+        row = conn.execute("SELECT v FROM meta WHERE k='seeded'").fetchone()
+        if not row:
+            if SEED_DEMO:
+                seed(conn)
+            else:
+                created = now_iso()
+                for sido, sigungu, dong in SEED_REGIONS:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO regions(sido, sigungu, dong, created_at) VALUES(?,?,?,?)",
+                        (sido, sigungu, dong, created),
+                    )
+            conn.execute("INSERT INTO meta(k, v) VALUES('seeded', '1') ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v")
+        conn.commit()
+    except Exception:
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+        raise
+    finally:
+        conn.close()
+
+
+def init_db():
+    global _DB_READY
+    if _DB_READY:
+        return
+    with _INIT_LOCK:
+        if _DB_READY:
+            return
+        if USE_POSTGRES:
+            _init_pg()
+        else:
+            _init_sqlite()
+        _DB_READY = True
 
 
 def post_response(conn, post_id):
@@ -694,7 +1034,14 @@ def api_health():
     conn = get_db()
     try:
         posts = conn.execute("SELECT COUNT(*) FROM posts").fetchone()[0]
-        return jsonify(ok=True, posts=posts, time=now_iso(), version="1.1.0")
+        return jsonify(
+            ok=True,
+            posts=posts,
+            db="postgres" if USE_POSTGRES else "sqlite",
+            storage="supabase" if storage_enabled() else "local",
+            time=now_iso(),
+            version="1.2.0",
+        )
     finally:
         conn.close()
 
@@ -977,6 +1324,9 @@ def api_delete_post(post_id):
             except OSError:
                 pass
         conn.commit()
+        for mid in (post["media_id"], post["cover_id"]):
+            if mid and storage_enabled():
+                storage_delete(mid)
         return jsonify(ok=True, id=post_id)
     finally:
         conn.close()
@@ -1127,6 +1477,18 @@ def api_upload_complete(uid):
             with open(os.path.join(udir, f), "rb") as src:
                 shutil.copyfileobj(src, out)
 
+    # Supabase Storage 에도 원본을 올려 Render 로컬 디스크가 비워져도 파일이 남게 합니다.
+    if storage_enabled():
+        with open(out_path, "rb") as f:
+            blob = f.read()
+        if not storage_upload(mid, blob, up["mime"]):
+            try:
+                os.remove(out_path)
+            except OSError:
+                pass
+            shutil.rmtree(udir, ignore_errors=True)
+            return jsonify(error="영구 저장소에 파일을 올리지 못했어요. 잠시 후 다시 시도해주세요"), 502
+
     chunks = (total + CHUNK_SIZE - 1) // CHUNK_SIZE
     conn = get_db()
     try:
@@ -1152,8 +1514,9 @@ def api_media(media_id):
         conn.close()
     if not row:
         return jsonify(error="미디어를 찾을 수 없어요"), 404
-    path = os.path.join(data_dir(), "media", media_id)
-    if not os.path.isfile(path):
+    # 로컬에 없으면 Supabase Storage 에서 내려받아 캐시합니다(재시작·재배포 대비).
+    path = ensure_local_media(media_id)
+    if not path:
         return jsonify(error="미디어 파일이 없어요"), 404
     size = os.path.getsize(path)
     idx = request.args.get("i", default=None, type=int)
